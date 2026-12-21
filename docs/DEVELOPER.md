@@ -22,7 +22,7 @@ dotnet build -c Beta      # tester build → bin/Beta/Descent.dll (NOT copied an
 - References come from `<TLD>/MelonLoader/net6`, `<TLD>/MelonLoader/Il2CppAssemblies` and `<TLD>/Mods` (ModSettings.dll, ModData.dll). The game must have been started once with MelonLoader so the Il2Cpp assemblies exist.
 - **Close the game before a Release build**: the copy to `Mods` fails while `tld.exe` holds the DLL.
 - After a build, compare `md5sum bin/Release/Descent.dll <TLD>/Mods/Descent.dll` to be sure the game gets the new file.
-- Tester copies are kept as `tld_mods/dist/Descent-<version>-beta.dll`; rename to `Descent.dll` when installing.
+- The current tester copy is kept as `tld_mods/dist/Descent.dll` (outside the repository: binaries go to GitHub Releases, not into git).
 
 ### 1.1 The two builds
 

@@ -22,7 +22,7 @@ dotnet build -c Beta      # збірка для тестерів → bin/Beta/De
 - Посилання беруться з `<TLD>/MelonLoader/net6`, `<TLD>/MelonLoader/Il2CppAssemblies` і `<TLD>/Mods` (ModSettings.dll, ModData.dll). Гру треба хоч раз запустити з MelonLoader, щоб з'явились Il2Cpp-збірки.
 - **Перед збіркою Release закрий гру**: поки `tld.exe` тримає DLL, копіювання в `Mods` не вдасться.
 - Після збірки порівняй `md5sum bin/Release/Descent.dll <TLD>/Mods/Descent.dll`, щоб гра точно отримала новий файл.
-- Копії для тестерів лежать як `tld_mods/dist/Descent-<версія>-beta.dll`; при встановленні перейменувати в `Descent.dll`.
+- Поточна копія для тестерів: `tld_mods/dist/Descent.dll` (поза репозиторієм: бінарники йдуть у GitHub Releases, а не в git).
 
 ### 1.1 Дві збірки
 

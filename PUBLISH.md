@@ -28,14 +28,9 @@ English version: [PUBLISH.en.md](PUBLISH.en.md). Технічні подроби
 
 Що потрапляє в репозиторій: `src/`, `data/`, `docs/`, `Descent.csproj`, `INSTALL.md`, `INSTALL.en.md`, `PUBLISH.md`, `PUBLISH.en.md`, `README.md`, `LICENSE`, `.gitignore`.
 **Не** потрапляють: `bin/`, `obj/` (результати збірки) — для цього файл `.gitignore`.
-`README.md` і `.gitignore` ще не створені — попроси Claude зробити їх перед першим завантаженням.
-
-Найпростіше — попросити Claude виконати команди нижче. Вручну (Git Bash у папці `Descent`):
+Локальний git-репозиторій у папці `Descent` уже створено, перший коміт зроблено. Лишилось підключити GitHub і відправити (Git Bash у папці `Descent`):
 
 ```
-git init -b main
-git add src data docs Descent.csproj INSTALL.md INSTALL.en.md PUBLISH.md PUBLISH.en.md README.md LICENSE .gitignore
-git commit -m "Descent 0.2.0"
 git remote add origin https://github.com/<твій-логін>/Descent.git
 git push -u origin main
 ```

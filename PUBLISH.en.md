@@ -28,14 +28,9 @@ Already chosen: **MIT**, file `LICENSE` (Copyright (c) 2026 Sover).
 
 Goes into the repository: `src/`, `data/`, `docs/`, `Descent.csproj`, `INSTALL.md`, `INSTALL.en.md`, `PUBLISH.md`, `PUBLISH.en.md`, `README.md`, `LICENSE`, `.gitignore`.
 Does **not**: `bin/`, `obj/` (build output) — that is what `.gitignore` is for.
-`README.md` and `.gitignore` do not exist yet — create them before the first upload.
-
-In Git Bash inside the `Descent` folder:
+The local git repository in `Descent` already exists with the first commit. What is left is connecting GitHub and pushing (Git Bash inside `Descent`):
 
 ```
-git init -b main
-git add src data docs Descent.csproj INSTALL.md INSTALL.en.md PUBLISH.md PUBLISH.en.md README.md LICENSE .gitignore
-git commit -m "Descent 0.2.0"
 git remote add origin https://github.com/<your-login>/Descent.git
 git push -u origin main
 ```
