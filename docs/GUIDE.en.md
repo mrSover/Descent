@@ -1,0 +1,90 @@
+# Descent: New Difficulties — player guide
+
+[Українською](GUIDE.uk.md) · [По-русски](GUIDE.ru.md) · Installation: [INSTALL.md](../INSTALL.md)
+
+The mod changes only the **Misery** mode. Other modes stay vanilla. Everything is set in **Options → Mod Settings → Descent: New Difficulties**; the first switch turns the mod off entirely.
+
+## Presets
+
+Choose **Struggle**, **Torment**, **Agony** or **Oblivion**. Changing any value by hand switches the preset to **Custom**.
+
+| | Struggle | Torment | Agony | Oblivion |
+|---|---|---|---|---|
+| Afflictions arrive on days | 5 · 15 · 25 · 35 · 45 · 55 | 5 · 10 · 20 · 30 · 30 · 40 | 0 · 5 · 10 · 25 · 25 · 35 | 0 · 5 · 10 · 15 · 15 · 20 |
+| Heavy Hammers / Hacksaws in the world | 7 / 7 | 5 / 5 | 4 / 4 | 2 / 2 |
+| Bedrolls | 5 | 4 | 2 | none |
+| Tools and cookware | −35% | −35% | −70% | −70% |
+| Outer clothing | −35% | −70% | none | none |
+| Inner clothing | −35% | −35% | −70% | −70% |
+| Medicine | −35% | −35% | −70% | none |
+| Food | −35% | −35% | −70% | none |
+| Harvestable Plant Availability | High | High | Medium | Medium |
+| Start gear | vanilla | no long johns and socks | minimal | minimal |
+| Matches per box | 10 | 8 | 6 | 4 |
+| Cheat Death lives | 3 | 2 | 1 | 0 |
+| Respite after Cheat Death, days | 4 | 3 | 2 | 1 |
+| Broken Body damage | ×1.6 | ×1.7 | ×1.8 | ×1.9 |
+| Sour Stomach: max calorie penalty | 20% | 25% | 33% | 40% |
+| Rheumatic Joints: sprint speed | ×0.85 | ×0.80 | ×0.75 | ×0.70 |
+| Sleep: no healing for the first | 1 h | 2 h | 3 h | 4 h |
+| Movement speed bonus | +25% | +20% | +15% | +10% |
+| Container search | fast | accelerated | accelerated | accelerated |
+
+## Afflictions
+
+Vanilla Misery hands out afflictions in random stages. With the mod they come **one by one, in a fixed order, each on its own day** (day 0 = from the start):
+
+1. **Diminished Form** → 2. **Sour Stomach** → 3. **Frigid Bones** → 4. **Rheumatic Joints** → 5. **Haunted Mind** → 6. **Broken Body**.
+
+Their strength is tuned too:
+
+- **Broken Body**: damage multiplier ×1.0–2.0 (vanilla ×2.0). Birch Bark Tea still heals 3% and the Emergency Stim 10%. You do not heal while awake, only in sleep.
+- **Sour Stomach**: the cap on calories you can store is cut by 10–50% (vanilla 40%).
+- **Rheumatic Joints**: sprint speed ×0.5–1.0 (vanilla ×0.6).
+- **Starvation** damage ×2 (vanilla ×1).
+- **Sleep**: the first 0–5 hours of each sleep do not heal.
+- **Movement bonus**: walking, sprinting and crouching are 0–30% faster, to make long trips less tedious.
+
+## Cheat Death
+
+Vanilla Misery has no Cheat Death. The mod adds **0–3 lives** with **Interloper** rules.
+
+- **Fewer lives, harsher penalties.** With 3 lives the first death has the 1st-death penalty. With 2 lives it already has the 2nd-death penalty, with 1 life the 3rd-death penalty.
+- After death you choose:
+  - where: **safe** (far away, maybe in another region, in calm weather) or **risky** (close by, outdoors, at night or in bad weather);
+  - the penalty: a smaller **permanent** cut to max condition, or a bigger **temporary** one for 30 days. Both grow with each death.
+- You also get the **Weakened State** for a few days (slower recovery, faster stamina drain).
+- **What you keep**: at most 3 matches, 1 tinder, 1 firewood, food up to 250 kcal, notes and quest items. Worn clothing loses 50% condition, and worn-out pieces are gone. Everything else is taken.
+- **Recovery camp**: part of what was taken lies at a camp in the region where you died, one item in a box and the rest on the ground next to it. The rest is lost for good.
+- **Respite**: after respawning, all Misery afflictions are lifted and come back together after 0–7 days.
+
+## Loot
+
+Loot is trimmed **by category**: −35%, −70% or nothing at all. It applies both to items lying in the world and to containers.
+
+- **Categories**: tools and cookware (prybar, simple and quality tools, can opener, cooking pot, skillet, recycled can), outer clothing (including hats), inner clothing, medicine, food. Tools and cookware cannot be removed completely.
+- **Heavy Hammer, Hacksaw, Bedroll**: there are few, but always some. Two of each are placed in two of three fixed regions (Hammer: Hushed River Valley / Ash Canyon / Blackrock; Hacksaw: Timberwolf Mountain / Desolation Point / Hushed River Valley; Bedroll: Mountain Town / Blackrock / Bleak Inlet). The rest go to other regions, at most one per region. Bedrolls can be turned off.
+- **Storm Lanterns**: all vanilla ones are removed; 4 (at −35%) or 3 (at −70%) are placed in different regions. In containers they disappear like tools.
+- **Sewing Kits and Whetstones**: as many as in vanilla, but worn: 65% or 30% condition.
+- **Matches**: the same number of boxes, fewer matches in each (2–10 instead of 12).
+- **Containers** are trimmed the first time you open them. Anything you put in a container yourself is never touched.
+- **Harvestable plants**: Low / Medium / High, like in Custom mode.
+- Not touched: the trader, Tales quest items, the Firestriker, the Magnifying Lens, Woodworking Tools, the Emergency Stim.
+
+## Start
+
+- **Start gear**: vanilla; without long johns and socks; **minimal** (T-shirt, jeans, running shoes and a recycled can); or nothing.
+- **Random start**: the region is picked from the Interloper list.
+
+## Container search
+
+Vanilla 2 s per container. **Accelerated** 1 s, **Fast** 0.5 s (like an already searched container), **Instant**.
+
+## What applies when
+
+- **Only when a new game is created**: loot levels, key items, lanterns, matches, start gear, start region, number of lives. Changing these mid-game does not affect a world that already exists.
+- **Immediately, even in a running game**: affliction days, body settings, movement, container search, sleep delay, respite length.
+
+## Compatibility
+
+Do not use together with **MiseryModePlus** — both change Misery.

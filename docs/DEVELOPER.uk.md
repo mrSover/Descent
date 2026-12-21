@@ -49,8 +49,9 @@ tld_mods/
     Descent.csproj            конфігурації Release/Beta, автокопіювання
     src/                      код C# (простір імен Descent)
     data/descent_spots.json   вбудований ресурс: база точок луту
-    docs/                     цей посібник (EN + UK)
-    INSTALL.md / INSTALL.en.md   встановлення для гравців
+    docs/                     посібник розробника (EN + UK), довідник гравця (EN/UK/RU)
+    INSTALL.md                встановлення (лише англійською)
+    docs/GUIDE.*.md           довідник для гравців: усі механіки (en/uk/ru)
     PUBLISH.md / PUBLISH.en.md   реліз на GitHub і tldmods.net
     LICENSE                   MIT, Sover
   dist/                       готові DLL для тестерів

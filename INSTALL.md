@@ -1,73 +1,61 @@
-# Descent: New Difficulties — встановлення
+# Descent: New Difficulties — installation
 
-English version: [INSTALL.en.md](INSTALL.en.md)
+How the mod plays (all mechanics): [English](docs/GUIDE.en.md) · [Українською](docs/GUIDE.uk.md) · [По-русски](docs/GUIDE.ru.md)
 
-Версія мода: **0.2.0**
+Mod version: **0.2.0**
 
-Мод для The Long Dark **2.61**. Працює тільки в режимі **«Страждання» (Misery)**: в інших режимах нічого не змінює.
+A mod for The Long Dark **2.61**. It works only in the **Misery** experience mode; other modes are not changed.
 
-## Що потрібно
+## Requirements
 
-| Що | Версія | Куди |
+| What | Version | Where |
 |---|---|---|
-| MelonLoader | **0.7.2** | у корінь папки гри |
-| ModSettings (автор Digitalzombie) | 2.2.6 | `Mods` |
-| ModData (автор MonsieurMeh) | 1.6.5 | `Mods` |
-| **Descent.dll** | цей мод | `Mods` |
+| MelonLoader | **0.7.2** | game root folder |
+| ModSettings (by Digitalzombie) | 2.2.6 | `Mods` |
+| ModData (by MonsieurMeh) | 1.6.5 | `Mods` |
+| **Descent.dll** | this mod | `Mods` |
 
-Сам мод — **один файл** `Descent.dll`. Дані про точки спавну вже зашиті всередину, окремих файлів не треба.
-ModSettings дає меню налаштувань, ModData — збереження стану мода разом із сейвом. Без них мод не запуститься.
+The mod is **one file**, `Descent.dll`. The spawn-spot data is built in; no other files are needed.
+ModSettings provides the settings menu, ModData stores the mod's state inside your save. The mod will not start without them.
 
-## Кроки
+## Steps
 
-1. **MelonLoader 0.7.2** (якщо ще не стоїть):
-   - Завантаж `MelonLoader.x64.zip`: https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.2
-   - Розпакуй вміст **у корінь папки гри** (поруч із `tld.exe`).
-     Папку гри можна відкрити так: Steam → The Long Dark → ПКМ → Керувати → Переглянути локальні файли.
-   - Запусти гру один раз і дочекайся головного меню. Перший запуск довгий (кілька хвилин), з'являється
-     чорне вікно консолі — це нормально. Після цього в папці гри з'явиться папка `Mods`.
-   - Якщо консоль не з'явилась: перейменуй `version.dll` у корені гри на `winhttp.dll` і запусти ще раз.
-2. Поклади в папку `Mods`: `ModSettings.dll`, `ModData.dll`, `Descent.dll`.
+1. **MelonLoader 0.7.2** (if not installed yet):
+   - Download `MelonLoader.x64.zip`: https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.2
+   - Extract it **into the game root folder** (next to `tld.exe`).
+     To open the game folder: Steam → The Long Dark → right click → Manage → Browse local files.
+   - Start the game once and wait for the main menu. The first start takes several minutes and shows a black
+     console window — this is normal. Afterwards the game folder has a `Mods` folder.
+   - If no console appeared: rename `version.dll` in the game root to `winhttp.dll` and start again.
+2. Put into `Mods`: `ModSettings.dll`, `ModData.dll`, `Descent.dll`.
    - ModSettings: https://github.com/DigitalzombieTLD/ModSettings/releases/download/v2.2.6/ModSettings.dll
    - ModData: https://github.com/MonsieurMeh/ModData/releases/latest/download/ModData.dll
-   - Обидва також є на https://tldmods.net/
-3. Запусти гру → **Налаштування → Mod Settings → Descent: New Difficulties**. Обери пресет складності
-   (Боротьба / Муки / Агонія / Забуття) або налаштуй вручну.
-4. Почни **нову** гру в режимі **«Страждання»**.
+   - Both are also on https://tldmods.net/
+3. Start the game → **Options → Mod Settings → Descent: New Difficulties**. Choose a difficulty preset
+   (Struggle / Torment / Agony / Oblivion) or tune it by hand.
+4. Start a **new** game in **Misery** mode.
 
-Лут (рівні урізання, ключові предмети, сірники, стартовий набір, місце старту) фіксується при створенні нової гри,
-і зміна цих налаштувань посеред гри на вже створений світ не впливає.
-Дні недуг і параметри тіла (шкода, сон, голод, швидкість, обшук) діють одразу, навіть у вже початій грі.
+Loot, key items, matches, start gear and start region are decided when a new game is created; the rest applies immediately. Details: [player guide](docs/GUIDE.en.md).
 
-### Категорія «Інструменти і посуд»
+**Do not use together with MiseryModePlus** — both mods change Misery.
 
-- **Урізається на рівень категорії (−35% або −70%)**, у світі й у ящиках: лом, прості та якісні інструменти,
-  консервний ніж, каструля, сковорідка, бляшанка.
-- **Штормові ліхтарі.** Мод прибирає всі ванільні ліхтарі у світі й ставить свої на ванільних точках,
-  не більше одного на регіон: 4 при −35%, 3 при −70%. Тож без ліхтаря не лишиться ніхто.
-  У ящиках ліхтарі зникають з тим самим шансом, що й інструменти. При рівні «ваніль» мод ліхтарі не чіпає.
-- **Швейні набори й точильні камені** трапляються так само часто, як у ванілі, але мають стан
-  65% (при −35%) або 30% (при −70%).
+## Updating
 
-**Не став разом із MiseryModePlus** — обидва моди змінюють режим «Страждання».
+Replace `Descent.dll` in `Mods` with the new version. The game must be closed.
 
-## Оновлення
+## Uninstalling
 
-Заміни `Descent.dll` у папці `Mods` на нову версію. Гра має бути закрита.
+Delete `Descent.dll` from `Mods`. The mod's per-save state lives in `Mods\ModData` and can stay.
+Saves started with the mod still open afterwards, but without the mod's changes.
 
-## Видалення
+## If something goes wrong
 
-Видали `Descent.dll` з папки `Mods`. Стан мода для сейвів лежить у `Mods\ModData` — його можна залишити.
-Сейви, початі з модом, після видалення відкриються, але вже без змін мода.
+Game log: `<game folder>\MelonLoader\Latest.log` — send this file to the author with a description of what happened.
+The mod writes only a load line and real errors there (lines with `[Descent]`), nothing else.
 
-## Якщо щось не так
-
-Лог гри: `<папка гри>\MelonLoader\Latest.log` — надішли цей файл автору разом з описом, що сталось.
-Мод пише туди лише рядок про завантаження і справжні помилки (рядки з `[Descent]`), нічого зайвого.
-
-## Подяки
+## Credits
 
 - **MelonLoader** — LavaGang.
-- **ModSettings** — Digitalzombie (на основі роботи zeobviouslyfakeacc): меню налаштувань.
-- **ModData** — MonsieurMeh: збереження стану мода.
-- Спільнота моддингу TLD (tldmods.net, Discord) — за інструменти та документацію.
+- **ModSettings** — Digitalzombie (based on work by zeobviouslyfakeacc): settings menu.
+- **ModData** — MonsieurMeh: storing mod state.
+- The TLD modding community (tldmods.net, Discord) — for tools and documentation.

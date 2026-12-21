@@ -26,7 +26,7 @@ English version: [PUBLISH.en.md](PUBLISH.en.md). Технічні подроби
 
 ## 3. Завантажити код
 
-Що потрапляє в репозиторій: `src/`, `data/`, `docs/`, `Descent.csproj`, `INSTALL.md`, `INSTALL.en.md`, `PUBLISH.md`, `PUBLISH.en.md`, `README.md`, `LICENSE`, `.gitignore`.
+Що потрапляє в репозиторій: `src/`, `data/`, `docs/`, `Descent.csproj`, `INSTALL.md`, `PUBLISH.md`, `PUBLISH.en.md`, `README.md`, `LICENSE`, `.gitignore`.
 **Не** потрапляють: `bin/`, `obj/` (результати збірки) — для цього файл `.gitignore`.
 Локальний git-репозиторій у папці `Descent` уже створено, перший коміт зроблено. Лишилось підключити GitHub і відправити (Git Bash у папці `Descent`):
 
@@ -42,7 +42,7 @@ git push -u origin main
 1. Зібрати мод для людей: `dotnet build -c Beta` → файл `bin/Beta/Descent.dll`.
 2. На сторінці репозиторію: **Releases → Draft a new release**.
 3. **Choose a tag** → впиши `v0.2.0` → *Create new tag*.
-4. Title: `Descent 0.2.0`. В описі — що змінилось (для першого релізу: короткий опис мода + посилання на INSTALL.md).
+4. Title: `Descent 0.2.0`. В описі — що змінилось (для першого релізу: короткий опис мода + посилання на INSTALL.md і довідник docs/GUIDE).
 5. Перетягни `Descent.dll` у поле **Attach binaries**.
 6. **Publish release**.
 

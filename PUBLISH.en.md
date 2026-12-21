@@ -26,7 +26,7 @@ Already chosen: **MIT**, file `LICENSE` (Copyright (c) 2026 Sover).
 
 ## 3. Upload the code
 
-Goes into the repository: `src/`, `data/`, `docs/`, `Descent.csproj`, `INSTALL.md`, `INSTALL.en.md`, `PUBLISH.md`, `PUBLISH.en.md`, `README.md`, `LICENSE`, `.gitignore`.
+Goes into the repository: `src/`, `data/`, `docs/`, `Descent.csproj`, `INSTALL.md`, `PUBLISH.md`, `PUBLISH.en.md`, `README.md`, `LICENSE`, `.gitignore`.
 Does **not**: `bin/`, `obj/` (build output) — that is what `.gitignore` is for.
 The local git repository in `Descent` already exists with the first commit. What is left is connecting GitHub and pushing (Git Bash inside `Descent`):
 
@@ -42,7 +42,7 @@ The first `git push` opens a GitHub sign-in window.
 1. Build for people: `dotnet build -c Beta` → `bin/Beta/Descent.dll`.
 2. On the repository page: **Releases → Draft a new release**.
 3. **Choose a tag** → `v0.2.0` → *Create new tag*.
-4. Title: `Descent 0.2.0`. Description: what changed (first release: short mod description + link to INSTALL.en.md).
+4. Title: `Descent 0.2.0`. Description: what changed (first release: short mod description + link to INSTALL.md and the player guide docs/GUIDE).
 5. Drag `Descent.dll` into **Attach binaries**.
 6. **Publish release**.
 

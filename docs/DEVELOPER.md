@@ -49,8 +49,9 @@ tld_mods/
     Descent.csproj            build configs Release/Beta, auto-copy target
     src/                      C# sources (namespace Descent)
     data/descent_spots.json   embedded resource: loot spot database
-    docs/                     this guide (EN + UK)
-    INSTALL.md / INSTALL.en.md   player install guide
+    docs/                     developer guide (EN + UK), player guide (EN/UK/RU)
+    INSTALL.md                installation (English only)
+    docs/GUIDE.*.md           player guide: all mechanics (en/uk/ru)
     PUBLISH.md / PUBLISH.en.md   GitHub + tldmods.net release guide
     LICENSE                   MIT, Sover
   dist/                       finished tester DLLs

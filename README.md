@@ -2,7 +2,7 @@
 
 A difficulty overhaul for **The Long Dark** that reworks the **Misery** mode: four presets, a gradual affliction schedule, scarcer loot, Cheat Death with Interloper rules, and a tougher start. Other game modes are not touched.
 
-**Українською:** мод для The Long Dark, що переробляє режим «Страждання»: чотири пресети складності, поступові страждання, менше луту, «Обдурити смерть» за правилами Незваного гостя і важчий старт. Інші режими не змінюються. Встановлення: [INSTALL.md](INSTALL.md).
+**Українською:** мод для The Long Dark, що переробляє режим «Страждання»: чотири пресети складності, поступові страждання, менше луту, «Обдурити смерть» за правилами Незваного гостя і важчий старт. Інші режими не змінюються. Довідник: [GUIDE.uk.md](docs/GUIDE.uk.md) · по-русски: [GUIDE.ru.md](docs/GUIDE.ru.md).
 
 - Game: The Long Dark **2.61**
 - Loader: **MelonLoader 0.7.2**
@@ -20,11 +20,11 @@ A difficulty overhaul for **The Long Dark** that reworks the **Misery** mode: fo
 - **Faster container search**, to cut down on routine.
 - A small "No war!" label is shown in the corner when the game language is Ukrainian or Russian.
 
-All settings: in game, **Options → Mod Settings → Descent: New Difficulties**.
+All settings: in game, **Options → Mod Settings → Descent: New Difficulties**. Every mechanic and preset value is described in the player guide: [English](docs/GUIDE.en.md) · [Українською](docs/GUIDE.uk.md) · [По-русски](docs/GUIDE.ru.md).
 
 ## Installation
 
-See [INSTALL.en.md](INSTALL.en.md) (English) or [INSTALL.md](INSTALL.md) (Українська). In short: MelonLoader 0.7.2, then `ModSettings.dll`, `ModData.dll` and `Descent.dll` into `Mods`, then start a **new** Misery game.
+See [INSTALL.md](INSTALL.md). In short: MelonLoader 0.7.2, then `ModSettings.dll`, `ModData.dll` and `Descent.dll` into `Mods`, then start a **new** Misery game.
 
 ## Compatibility
 
