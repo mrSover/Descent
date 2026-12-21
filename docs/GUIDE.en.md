@@ -22,12 +22,12 @@ Choose **Struggle**, **Torment**, **Agony** or **Oblivion**. Changing any value 
 | Start gear | vanilla | no long johns and socks | minimal | minimal |
 | Matches per box | 10 | 8 | 6 | 4 |
 | Cheat Death lives | 3 | 2 | 1 | 0 |
-| Respite after Cheat Death, days | 4 | 3 | 2 | 1 |
+| Respite after Cheat Death, days | 5 | 4 | 3 | 0 |
 | Broken Body damage | ×1.6 | ×1.7 | ×1.8 | ×1.9 |
 | Sour Stomach: max calorie penalty | 20% | 25% | 33% | 40% |
 | Rheumatic Joints: sprint speed | ×0.85 | ×0.80 | ×0.75 | ×0.70 |
 | Sleep: no healing for the first | 1 h | 2 h | 3 h | 4 h |
-| Movement speed bonus | +25% | +20% | +15% | +10% |
+| Movement speed bonus | +15% | +13% | +10% | +7% |
 | Container search | fast | accelerated | accelerated | accelerated |
 
 ## Afflictions
@@ -43,7 +43,7 @@ Their strength is tuned too:
 - **Rheumatic Joints**: sprint speed ×0.5–1.0 (vanilla ×0.6).
 - **Starvation** damage ×2 (vanilla ×1).
 - **Sleep**: the first 0–5 hours of each sleep do not heal.
-- **Movement bonus**: walking, sprinting and crouching are 0–30% faster, to make long trips less tedious.
+- **Movement bonus**: walking, sprinting and crouching are 0–20% faster, to make long trips less tedious.
 
 ## Cheat Death
 
@@ -78,12 +78,13 @@ Loot is trimmed **by category**: −35%, −70% or nothing at all. It applies bo
 
 ## Container search
 
-Vanilla 2 s per container. **Accelerated** 1 s, **Fast** 0.5 s (like an already searched container), **Instant**.
+Vanilla 2 s per container. **Accelerated** 1 s, **Fast** 0.5 s (like an already searched container).
+The same setting speeds up picking plants (mushrooms, rose hips, cattails…): vanilla 2 s, Accelerated 1.5 s, Fast 1 s.
 
 ## What applies when
 
-- **Only when a new game is created**: loot levels, key items, lanterns, matches, start gear, start region, number of lives. Changing these mid-game does not affect a world that already exists.
-- **Immediately, even in a running game**: affliction days, body settings, movement, container search, sleep delay, respite length.
+- **Only when a new game is created**: loot levels, key items, lanterns, matches, start gear, start region, number of lives, affliction days. Changing these mid-game does not affect a world that already exists.
+- **Immediately, even in a running game**: body settings, movement, container search, sleep delay, respite length.
 
 ## Compatibility
 

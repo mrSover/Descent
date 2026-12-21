@@ -2,7 +2,7 @@
 
 Maintenance and change guide for the mod. Українська версія: [DEVELOPER.uk.md](DEVELOPER.uk.md).
 
-- Mod version: **0.2.0** (`src/Mod.cs` → `Version`)
+- Mod version: **0.2.1** (`src/Mod.cs` → `Version`)
 - Game: The Long Dark **2.61**, Unity 6, IL2CPP
 - Loader: MelonLoader **0.7.2**, target `net6.0`, Harmony patches
 - Dependencies (mods): **ModSettings 2.2.6** (settings menu), **ModData 1.6.5** (per-save state)
@@ -111,7 +111,8 @@ Vanilla values are captured once, then overwritten every 5 s and on events. When
 | `WeakJoints.m_SprintSpeedMultiplier` | `RheumaticSprint` | 0.6 |
 | `SourStomach.m_HungerMaxCalorieReduction` | `SourStomachPenalty`% of max reserve (2500 kcal) | 1000 kcal (40%) |
 | `Condition.m_HPIncreasePerDayWhileHealthy` | 0 while Broken Body is active (no awake regen) | vanilla |
-| `InterfaceManager.m_ContainerSearchSeconds` / `m_ContainerOpenSeconds` | Accelerated 1 s; Fast = open time (0.5 s); Instant 0.01 s | 2 s / 0.5 s |
+| `InterfaceManager.m_ContainerSearchSeconds` / `m_ContainerOpenSeconds` | Accelerated 1 s; Fast = open time (0.5 s) | 2 s / 0.5 s |
+| `HarvestableInteraction.m_DefaultHoldTime` + `HoldTime` (set in a `BeginHold` prefix so the progress bar fills fully) | plant picking: Accelerated 1.5 s, Fast 1 s, never above vanilla | 2 s |
 
 ### 4.3 Health (`Health.cs`)
 - Patches both `Condition.AddHealth` overloads. `Depth` guards against nested calls.
@@ -158,7 +159,7 @@ Categories (from `cats` in the data file): `tools`, `outer`, `inner`, `meds`, `f
 
 **Plants**: `ExperienceModeManager.GetCustomPlantSpawnModifier` → Low 0.5 / Medium 0.75 / High 1.0 (same as the Custom-mode setting).
 
-**What is fixed at new game vs live**: the seed, key-item counts, keep fractions, matches per box, lanterns and lives are snapshotted into `State` when a save is first seen. Changing those settings mid-game does nothing to an existing world. Affliction days, body tunables, movement, search speed, sleep delay and respite length are read live.
+**What is fixed at new game vs live**: the seed, key-item counts, keep fractions, matches per box, lanterns, lives and affliction days are snapshotted into `State` when a save is first seen. Changing those settings mid-game does nothing to an existing world. Body tunables, movement, search speed, sleep delay and respite length are read live.
 
 ### 4.7 Start gear (`StartLoot.cs`)
 Only removes from the vanilla Misery set (never adds beyond it), except Minimal:
@@ -192,13 +193,13 @@ All fields are in `DescentSettings`. Presets: Easy = **Struggle** (Бороть�
 | Matches per box | 10 | 8 | 6 | 4 | 2–10 |
 | Broken Body damage ×| 1.6 | 1.7 | 1.8 | 1.9 | 1.0–2.0 |
 | Sour Stomach penalty % | 20 | 25 | 33 | 40 | 10–50 |
-| Movement bonus % | 25 | 20 | 15 | 10 | 0–30 |
+| Movement bonus % | 15 | 13 | 10 | 7 | 0–20 |
 | Rheumatic sprint × | 0.85 | 0.80 | 0.75 | 0.70 | 0.5–1.0 |
 | Sleep regen delay h | 1 | 2 | 3 | 4 | 0–5 |
 | Cheat Death lives | 3 | 2 | 1 | 0 | 0–3 (arrows) |
-| Respite after respawn, days | 4 | 3 | 2 | 1 | 0–7 (hidden when lives = 0) |
+| Respite after respawn, days | 5 | 4 | 3 | 0 | 0–7 (hidden when lives = 0) |
 | Random start | on | on | on | on | |
-| Container search | Fast | Accelerated | Accelerated | Accelerated | Vanilla/Accelerated/Fast/Instant |
+| Container search | Fast | Accelerated | Accelerated | Accelerated | Vanilla/Accelerated/Fast |
 
 Not part of presets (same for all): Birch tea under BB 3%, Stim under BB 10%, Starvation ×2.0, Enabled. Lanterns follow the tools level (4 at −35%, 3 at −70%, untouched at Vanilla); this is not shown to players on purpose.
 
@@ -207,6 +208,7 @@ Mechanics of the menu:
 - Choosing a preset applies it and refreshes the GUI. `Refresh()` suppresses the `OnChange` storm that `RefreshGUI` causes.
 - The constructor re-applies the stored preset on load, so new or hidden fields always match the preset.
 - Visibility: `BedrollCount` only when bedrolls are on; `RespawnGraceDays` only when lives > 0.
+- `RespawnGraceDays` follows `CheatDeathLives` (`GraceFor`: 3→5, 2→4, 1→3, 0→0), both in presets and when lives are changed by hand; it can still be edited afterwards.
 - The settings file is `<TLD>/Mods/Descent.json`; enums are stored as strings.
 
 ---
@@ -231,6 +233,7 @@ JSON of `State.Snapshot`:
 | `ExtraHammers`, `ExtraHacksaws`, `BedrollOn`, `ExtraBedrolls` | key-item plan |
 | `Keep` | keep fraction per category |
 | `MatchesPerBox`, `Lanterns`, `Lives` | snapshot at new game (−1 = not set yet, taken from settings) |
+| `Days` | affliction onset days (null = old save, taken from settings on first load) |
 | `Processed` | scene base names already processed |
 | `Trimmed` | containers already trimmed (`scene|name|x|y|z`) |
 | `Applied` | afflictions already applied |

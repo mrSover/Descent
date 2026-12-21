@@ -7,7 +7,7 @@ A difficulty overhaul for **The Long Dark** that reworks the **Misery** mode: fo
 - Game: The Long Dark **2.61**
 - Loader: **MelonLoader 0.7.2**
 - Requires: **ModSettings**, **ModData**
-- Version: **0.2.0** (beta)
+- Version: **0.2.1** (beta)
 
 ## Features
 

@@ -16,7 +16,7 @@ namespace Descent
     public class DescentMod : MelonMod
     {
         // Версія мода: MAJOR.MINOR.PATCH. Міняти тут (і в описі релізу).
-        public const string Version = "0.2.0";
+        public const string Version = "0.2.1";
 
         internal static DescentSettings S;
         internal static ModLog Log;
@@ -190,6 +190,7 @@ namespace Descent
             public int Lanterns { get; set; } = -1;  // -1: старий сейв, беремо з налаштувань; 0 — ліхтарі ванільні
             public bool GracePending { get; set; }   // щойно відродились, відлік ще не почато
             public float GraceUntil { get; set; }    // година гри, до якої недуги Страждання зняті (0 — ні)
+            public int[] Days { get; set; }          // дні недуг цього сейву; null — старий сейв, беремо з налаштувань один раз
         }
 
         internal static Snapshot Cur;
@@ -220,6 +221,7 @@ namespace Descent
                 MatchesPerBox = s.MatchesPerBox,
                 Lives = s.CheatDeathLives,
                 Lanterns = DescentSettings.Lanterns(s.Tools),
+                Days = Afflictions.SettingsDays(),
                 Keep = new Dictionary<string, float>
                 {
                     ["tools"] = DescentSettings.Keep(s.Tools), ["outer"] = DescentSettings.Keep(s.OuterClothing),

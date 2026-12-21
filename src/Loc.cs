@@ -21,7 +21,7 @@ namespace Descent
             ["DSC_P_MISERY"] = new[] { "Oblivion", "Забвение", "Забуття" },
             ["DSC_P_CUSTOM"] = new[] { "Custom", "Свой", "Свій" },
 
-            ["DSC_SEC_AFFL"] = new[] { "Misery afflictions (day of onset)", "Недуги страданий (день появления)", "Ефекти страждань (день появи)" },
+            ["DSC_SEC_AFFL"] = new[] { "Misery afflictions (day of onset, new game only)", "Недуги страданий (день появления, только для новой игры)", "Ефекти страждань (день появи, лише для нової гри)" },
             ["DSC_D_WC"] = new[] { "{GAMEPLAY_WeakConstitution}", "{GAMEPLAY_WeakConstitution}", "{GAMEPLAY_WeakConstitution}" },
             ["DSC_D_SS"] = new[] { "{GAMEPLAY_SourStomach}", "{GAMEPLAY_SourStomach}", "{GAMEPLAY_SourStomach}" },
             ["DSC_D_PC"] = new[] { "{GAMEPLAY_PoorCirculation}", "{GAMEPLAY_PoorCirculation}", "{GAMEPLAY_PoorCirculation}" },
@@ -73,7 +73,6 @@ namespace Descent
             ["DSC_SR_VAN"] = new[] { "Vanilla", "Ваниль", "Ваніль" },
             ["DSC_SR_ACC"] = new[] { "Accelerated", "Ускоренно", "Пришвидшено" },
             ["DSC_SR_FAST"] = new[] { "Fast", "Быстро", "Швидко" },
-            ["DSC_SR_INSTANT"] = new[] { "Instant", "Мгновенно", "Миттєво" },
             ["DSC_X_HAMMER"] = new[] { "Heavy hammers per world", "Тяжёлых молотов на мир", "Важких молотів на світ" },
             ["DSC_X_HAMMER_D"] = new[] { "2 guaranteed hammers lie in: Hushed River Valley, Ash Canyon, Blackrock", "2 гарантированных молота лежат на локациях: Долина Тихой реки, Пепельный каньон, Чёрный камень", "2 гарантовані молоти лежать на локаціях: Долина Тихої річки, Попелястий каньйон, Чорний камінь" },
             ["DSC_X_HACKSAW"] = new[] { "Hacksaws per world", "Ножовок на мир", "Ножівок на світ" },

@@ -12,10 +12,19 @@ namespace Descent
         internal static readonly MA[] Order =
             { MA.WeakConstitution, MA.SourStomach, MA.PoorCirculation, MA.WeakJoints, MA.UnsettledSleep, MA.BrokenBody };
 
-        internal static int[] Days()
+        internal static int[] SettingsDays()
         {
             var s = DescentMod.S;
             return new[] { s.DayWeakConstitution, s.DaySourStomach, s.DayPoorCirculation, s.DayWeakJoints, s.DayUnsettledSleep, s.DayBrokenBody };
+        }
+
+        // Дні фіксуються в сейві при створенні гри: зміна налаштувань посеред гри не накладе недуги раптово.
+        internal static int[] Days()
+        {
+            var c = State.Cur;
+            if (c == null) return SettingsDays();
+            if (c.Days == null || c.Days.Length != Order.Length) { c.Days = SettingsDays(); State.Save(); DescentMod.Log.Msg($"[misery] days fixed for this save: {string.Join("/", c.Days)}"); }
+            return c.Days;
         }
 
         // Поріг у годинах гри: дні×24, або (тест) хвилини/60.
@@ -224,14 +233,46 @@ namespace Descent
                 if (im == null) return;
                 if (_vanSearch < 0) { _vanSearch = im.m_ContainerSearchSeconds; _vanOpen = im.m_ContainerOpenSeconds; }
                 var mode = Core.Active() ? DescentMod.S.ContainerSearch : SearchSpeed.Vanilla;
-                float search = mode switch { SearchSpeed.Accelerated => 1f, SearchSpeed.Fast => _vanOpen, SearchSpeed.Instant => 0.01f, _ => _vanSearch };
-                float open = mode == SearchSpeed.Instant ? 0.01f : _vanOpen;
+                float search = mode switch { SearchSpeed.Accelerated => 1f, SearchSpeed.Fast => _vanOpen, _ => _vanSearch };
+                float open = _vanOpen;
                 if (im.m_ContainerSearchSeconds != search || im.m_ContainerOpenSeconds != open || why != null)
                     DescentMod.Log.Msg($"[search] {mode}: search {_vanSearch}->{search}s, open {_vanOpen}->{open}s");
                 im.m_ContainerSearchSeconds = search;
                 im.m_ContainerOpenSeconds = open;
             }
             catch (Exception e) { DescentMod.Log.Warning("search: " + e.Message); }
+        }
+    }
+}
+
+namespace Descent
+{
+    // Збір рослин (гриби, шипшина, рогіз...) — утримання кнопки. Прив'язано до швидкості обшуку:
+    // пришвидшено 1,5 с, швидко 1 с (ваніль 2 с); ніколи не довше за ванільний час.
+    // Міняємо і базовий час (m_DefaultHoldTime), і поточний (HoldTime) ДО початку утримання — тоді індикатор
+    // заповнюється до кінця, а не обривається посередині.
+    [HarmonyPatch(typeof(HarvestableInteraction), nameof(HarvestableInteraction.BeginHold))]
+    internal static class Patch_HarvestHold
+    {
+        private static readonly System.Collections.Generic.Dictionary<int, float> Vanilla = new();
+
+        private static void Prefix(HarvestableInteraction __instance) => Set(__instance, true);
+        private static void Postfix(HarvestableInteraction __instance) => Set(__instance, false);
+
+        private static void Set(HarvestableInteraction hi, bool log)
+        {
+            try
+            {
+                int id = hi.GetInstanceID();
+                if (!Vanilla.TryGetValue(id, out float van)) { van = hi.m_DefaultHoldTime; Vanilla[id] = van; }
+                var mode = Core.Active() ? DescentMod.S.ContainerSearch : SearchSpeed.Vanilla;
+                float want = mode switch { SearchSpeed.Accelerated => 1.5f, SearchSpeed.Fast => 1f, _ => van };
+                float t = Math.Min(van, want);
+                hi.m_DefaultHoldTime = t;
+                hi.HoldTime = t;
+                if (log) DescentMod.Log.Msg($"[harvest] {hi.name}: {mode}, hold {van}->{t}s");
+            }
+            catch (Exception e) { DescentMod.Log.Warning("harvest hold: " + e.Message); }
         }
     }
 }

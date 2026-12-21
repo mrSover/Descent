@@ -9,7 +9,7 @@ namespace Descent
     public enum ToolsLevel { Vanilla, Minus35, Minus70 }
     public enum PlantLevel { Low, Medium, High }
     public enum TimeUnit { Days, Minutes }
-    public enum SearchSpeed { Vanilla, Accelerated, Fast, Instant }
+    public enum SearchSpeed { Vanilla, Accelerated, Fast }
     public enum StartLootLevel { Vanilla, NoUnderwear, Minimal, Nothing }
 
     // Назви полів — ключі DSC_*; текст підставляє Loc (за мовою гри).
@@ -77,13 +77,13 @@ namespace Descent
         [Name("DSC_LIVES", Localize = true)] [Description("DSC_LIVES_D")] [Choice("0", "1", "2", "3")]
         public int CheatDeathLives = 2;
         [Name("DSC_GRACE", Localize = true)] [Description("DSC_GRACE_D")] [Slider(0, 7)]
-        public int RespawnGraceDays = 3;
-        [Name("DSC_WALK", Localize = true)] [Description("DSC_WALK_D")] [Slider(0, 30)]
-        public int MoveBonusPercent = 20;
+        public int RespawnGraceDays = 4;
+        [Name("DSC_WALK", Localize = true)] [Description("DSC_WALK_D")] [Slider(0, 20)]
+        public int MoveBonusPercent = 13;
         [Name("DSC_RANDSTART", Localize = true)] [Description("DSC_RANDSTART_D")]
         public bool RandomStart = true;
         [Name("DSC_SEARCH", Localize = true)] [Description("DSC_SEARCH_D")]
-        [Choice("DSC_SR_VAN", "DSC_SR_ACC", "DSC_SR_FAST", "DSC_SR_INSTANT", Localize = true)]
+        [Choice("DSC_SR_VAN", "DSC_SR_ACC", "DSC_SR_FAST", Localize = true)]
         public SearchSpeed ContainerSearch = SearchSpeed.Accelerated;
 
 #if BETA
@@ -91,7 +91,7 @@ namespace Descent
 #else
         [Section("DSC_SEC_DEBUG", Localize = true)]
         [Name("DSC_TIMEUNIT", Localize = true)] [Description("DSC_TIMEUNIT_D")]
-        [Choice("DSC_TU_DAYS", "DSC_TU_MIN", Localize = true)] public TimeUnit AfflictionTimeUnit = TimeUnit.Minutes; // TEST build default
+        [Choice("DSC_TU_DAYS", "DSC_TU_MIN", Localize = true)] public TimeUnit AfflictionTimeUnit = TimeUnit.Days;
 #endif
 
         private bool _applying;
@@ -128,6 +128,13 @@ namespace Descent
             if (field.Name == nameof(BedrollEnabled)) UpdateVisibility(bedroll: (bool)newValue);
             if (field.Name == nameof(CheatDeathLives)) UpdateVisibility(lives: (int)newValue);
             if (_applying || Equals(oldValue, newValue)) return;
+            // Перепочинок іде за кількістю життів, а не за пресетом: інакше «Свій» з іншими життями давав би чужий перепочинок.
+            if (field.Name == nameof(CheatDeathLives))
+            {
+                _applying = true; RespawnGraceDays = GraceFor((int)newValue); if (Preset != Preset.Custom) Preset = Preset.Custom; _applying = false;
+                Refresh();
+                return;
+            }
             if (field.Name == nameof(Preset))
             {
                 var p = (Preset)newValue;
@@ -153,25 +160,25 @@ namespace Descent
                     Days(5, 15, 25, 35, 45, 55); Keys(7, 7, true, 5);
                     Tools = ToolsLevel.Minus35; OuterClothing = LootLevel.Minus35; InnerClothing = LootLevel.Minus35;
                     Medicine = LootLevel.Minus35; Food = LootLevel.Minus35; Plants = PlantLevel.High;
-                    StartLoot = StartLootLevel.Vanilla; MatchesPerBox = 10; RandomStart = true; ContainerSearch = SearchSpeed.Fast; SourStomachPenalty = 20; MoveBonusPercent = 25; RheumaticSprint = 0.85f; SleepRegenDelayHours = 1; CheatDeathLives = 3; RespawnGraceDays = 4; BrokenBodyDamage = 1.6f;
+                    StartLoot = StartLootLevel.Vanilla; MatchesPerBox = 10; RandomStart = true; ContainerSearch = SearchSpeed.Fast; SourStomachPenalty = 20; MoveBonusPercent = 15; RheumaticSprint = 0.85f; SleepRegenDelayHours = 1; CheatDeathLives = 3; RespawnGraceDays = GraceFor(3); BrokenBodyDamage = 1.6f;
                     break;
                 case Preset.Medium:
                     Days(5, 10, 20, 30, 30, 40); Keys(5, 5, true, 4);
                     Tools = ToolsLevel.Minus35; OuterClothing = LootLevel.Minus70; InnerClothing = LootLevel.Minus35;
                     Medicine = LootLevel.Minus35; Food = LootLevel.Minus35; Plants = PlantLevel.High;
-                    StartLoot = StartLootLevel.NoUnderwear; MatchesPerBox = 8; RandomStart = true; ContainerSearch = SearchSpeed.Accelerated; SourStomachPenalty = 25; MoveBonusPercent = 20; RheumaticSprint = 0.80f; SleepRegenDelayHours = 2; CheatDeathLives = 2; RespawnGraceDays = 3; BrokenBodyDamage = 1.7f;
+                    StartLoot = StartLootLevel.NoUnderwear; MatchesPerBox = 8; RandomStart = true; ContainerSearch = SearchSpeed.Accelerated; SourStomachPenalty = 25; MoveBonusPercent = 13; RheumaticSprint = 0.80f; SleepRegenDelayHours = 2; CheatDeathLives = 2; RespawnGraceDays = GraceFor(2); BrokenBodyDamage = 1.7f;
                     break;
                 case Preset.Hard:
                     Days(0, 5, 10, 25, 25, 35); Keys(4, 4, true, 2);
                     Tools = ToolsLevel.Minus70; OuterClothing = LootLevel.None; InnerClothing = LootLevel.Minus70;
                     Medicine = LootLevel.Minus70; Food = LootLevel.Minus70; Plants = PlantLevel.Medium;
-                    StartLoot = StartLootLevel.Minimal; MatchesPerBox = 6; RandomStart = true; ContainerSearch = SearchSpeed.Accelerated; SourStomachPenalty = 33; MoveBonusPercent = 15; RheumaticSprint = 0.75f; SleepRegenDelayHours = 3; CheatDeathLives = 1; RespawnGraceDays = 2; BrokenBodyDamage = 1.8f;
+                    StartLoot = StartLootLevel.Minimal; MatchesPerBox = 6; RandomStart = true; ContainerSearch = SearchSpeed.Accelerated; SourStomachPenalty = 33; MoveBonusPercent = 10; RheumaticSprint = 0.75f; SleepRegenDelayHours = 3; CheatDeathLives = 1; RespawnGraceDays = GraceFor(1); BrokenBodyDamage = 1.8f;
                     break;
                 case Preset.Misery:
                     Days(0, 5, 10, 15, 15, 20); Keys(2, 2, false, 2);
                     Tools = ToolsLevel.Minus70; OuterClothing = LootLevel.None; InnerClothing = LootLevel.Minus70;
                     Medicine = LootLevel.None; Food = LootLevel.None; Plants = PlantLevel.Medium;
-                    StartLoot = StartLootLevel.Minimal; MatchesPerBox = 4; RandomStart = true; ContainerSearch = SearchSpeed.Accelerated; SourStomachPenalty = 40; MoveBonusPercent = 10; RheumaticSprint = 0.70f; SleepRegenDelayHours = 4; CheatDeathLives = 0; RespawnGraceDays = 1; BrokenBodyDamage = 1.9f;
+                    StartLoot = StartLootLevel.Minimal; MatchesPerBox = 4; RandomStart = true; ContainerSearch = SearchSpeed.Accelerated; SourStomachPenalty = 40; MoveBonusPercent = 7; RheumaticSprint = 0.70f; SleepRegenDelayHours = 4; CheatDeathLives = 0; RespawnGraceDays = GraceFor(0); BrokenBodyDamage = 1.9f;
                     break;
             }
             Preset = p;
@@ -189,6 +196,9 @@ namespace Descent
             DayWeakConstitution = wc; DaySourStomach = ss; DayPoorCirculation = pc;
             DayWeakJoints = wj; DayUnsettledSleep = us; DayBrokenBody = bb;
         }
+
+        // Перепочинок після відродження (днів) за кількістю життів: 3 → 5, 2 → 4, 1 → 3, 0 → 0.
+        internal static int GraceFor(int lives) => lives switch { >= 3 => 5, 2 => 4, 1 => 3, _ => 0 };
 
         // Штормових ліхтарів у світі: −35% → 4, −70% → 3; ваніль → 0 (мод ліхтарі не чіпає).
         internal static int Lanterns(ToolsLevel l) => l switch { ToolsLevel.Minus35 => 4, ToolsLevel.Minus70 => 3, _ => 0 };
