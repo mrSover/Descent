@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>Descent</AssemblyName>
+    <RootNamespace>Descent</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <TLDPath Condition="'$(TLDPath)' == ''">C:\SteamLibrary\steamapps\common\TheLongDark</TLDPath>
+    <MLDir>$(TLDPath)\MelonLoader\net6</MLDir>
+    <Il2CppDir>$(TLDPath)\MelonLoader\Il2CppAssemblies</Il2CppDir>
+  </PropertyGroup>
+
+  <!-- Дві збірки: Release = девелоперська (DEV: усі логи, F6/F7, хвилини), Beta = для тестерів (без логів і клавіш, лише дні) -->
+  <PropertyGroup>
+    <Configurations>Debug;Release;Beta</Configurations>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' != 'Beta'">
+    <DefineConstants>$(DefineConstants);DEV</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Beta'">
+    <DefineConstants>$(DefineConstants);BETA</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(MLDir)\MelonLoader.dll" Private="false" />
+    <Reference Include="$(MLDir)\0Harmony.dll" Private="false" />
+    <Reference Include="$(MLDir)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(MLDir)\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(Il2CppDir)\*.dll" Private="false" />
+    <!-- Залежності-моди -->
+    <Reference Include="$(TLDPath)\Mods\ModSettings.dll" Private="false" />
+    <Reference Include="$(TLDPath)\Mods\ModData.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="data\descent_spots.json" LogicalName="descent_spots.json" />
+  </ItemGroup>
+
+  <Target Name="CopyToMods" AfterTargets="Build" Condition="Exists('$(TLDPath)\Mods') And '$(Configuration)' != 'Beta'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TLDPath)\Mods" />
+  </Target>
+
+</Project>
