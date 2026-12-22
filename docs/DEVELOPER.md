@@ -2,7 +2,7 @@
 
 Maintenance and change guide for the mod. Українська версія: [DEVELOPER.uk.md](DEVELOPER.uk.md).
 
-- Mod version: **0.2.1** (`src/Mod.cs` → `Version`)
+- Mod version: **0.2.2** (`src/Mod.cs` → `Version`)
 - Game: The Long Dark **2.61**, Unity 6, IL2CPP
 - Loader: MelonLoader **0.7.2**, target `net6.0`, Harmony patches
 - Dependencies (mods): **ModSettings 2.2.6** (settings menu), **ModData 1.6.5** (per-save state)
@@ -139,6 +139,9 @@ Vanilla values are captured once, then overwritten every 5 s and on events. When
 ### 4.6 Loot (`Loot.cs`)
 Categories (from `cats` in the data file): `tools`, `outer`, `inner`, `meds`, `food` scaled by a keep fraction (Vanilla 1.0, −35% 0.65, −70% 0.30, None 0). Special categories: `key`, `lantern`, `cond`. Unknown items are never touched.
 
+**Food** (`Food.cs`): keep fraction `FoodKeep` — 0.80 / 0.60 / 0.40 / 0. The same fraction cuts calories of ordinary found food (`Food.Cal` list: bars, chips, crackers, airline meals, MRE, canned beans, peaches, sardines, tomato soup, dog food, condensed milk, peanut butter, maple syrup, sodas), rounded half-up to tens. Vanilla calories are captured in `FoodItem.Awake` (scene/prefab values), applied in `Awake`/`Deserialize` postfixes and in a pass over all `FoodItem`s after scene processing. Idempotent: an item is rescaled only if its total equals vanilla; remaining calories scale proportionally. The fraction comes from the save snapshot. `Snapshot.FoodRev` = 1 for saves made after 0.2.1; older saves are migrated once (0.65 → 0.80, 0.30 → 0.60).
+
+
 **Per-save plan (`EnsurePlan`)**, recomputed deterministically from `State.Seed`:
 - **Fixed spots** (`fixed` in the data file): for each category, `round(keep × count)` spots are kept, distributed between locations by largest remainder, then picked by a seeded hash. The plan is exact (e.g. 30 of 99 tool spots at −70%).
 - **Key items** (Hammer, Hacksaw, BedRoll): every vanilla copy in the world is removed. 2 are placed in 2 of 3 "guaranteed" regions (`Loot.Guaranteed`), plus `Count − 2` extras in other regions, max one per region. Regions without the DLC are skipped (`Available`).
@@ -187,7 +190,8 @@ All fields are in `DescentSettings`. Presets: Easy = **Struggle** (Бороть�
 | Outer clothing | −35% | −70% | None | None | Vanilla/−35/−70/None |
 | Inner clothing | −35% | −35% | −70% | −70% | same |
 | Medicine | −35% | −35% | −70% | None | same |
-| Food | −35% | −35% | −70% | None | same |
+| Food (spawn + calories) | −20% | −20% | −40% | −60% | Vanilla/−20/−40/−60/None (`FoodLevel`; names Minus35/Minus70 kept for Descent.json compatibility) |
+| Starvation damage | ×1.5 | ×2 | ×2 | ×2.5 | 1–3 |
 | Plants | High | High | Medium | Medium | Low/Medium/High |
 | Start gear | Vanilla | No long johns and socks | Minimal | Minimal | +Nothing |
 | Matches per box | 10 | 8 | 6 | 4 | 2–10 |
@@ -201,7 +205,7 @@ All fields are in `DescentSettings`. Presets: Easy = **Struggle** (Бороть�
 | Random start | on | on | on | on | |
 | Container search | Fast | Accelerated | Accelerated | Accelerated | Vanilla/Accelerated/Fast |
 
-Not part of presets (same for all): Birch tea under BB 3%, Stim under BB 10%, Starvation ×2.0, Enabled. Lanterns follow the tools level (4 at −35%, 3 at −70%, untouched at Vanilla); this is not shown to players on purpose.
+Not part of presets (same for all): Birch tea under BB 3%, Stim under BB 10%, Enabled. Lanterns follow the tools level (4 at −35%, 3 at −70%, untouched at Vanilla); this is not shown to players on purpose.
 
 Mechanics of the menu:
 - Changing any field listed in `PresetFields` switches the preset to Custom.

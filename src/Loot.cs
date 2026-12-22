@@ -220,7 +220,13 @@ namespace Descent
         // ---------- Обробка локації при першому відвідуванні ----------
         internal static void OnSceneInitialized(string scene)
         {
-            if (Core.IsMenuScene(scene)) return;
+            if (Core.IsMenuScene(scene))
+            {
+                // Перехід між локаціями або в меню: попередні групи «K з N» вивантажено. Кеш тримається за адресами
+                // об'єктів, які гра може видати новим групам, тож очищаємо, щоб нова група не взяла чуже K.
+                GroupLog.Clear(); MixedGroups.Clear(); _pending.Clear();
+                return;
+            }
             _processAt = Time.unscaledTime + 3f; // чекаємо, поки довантажаться сцени і групи «K з N» виберуть свої предмети
         }
 
@@ -275,6 +281,7 @@ namespace Descent
             if (!Core.Active() || !Core.InGame()) return;
             var sw = System.Diagnostics.Stopwatch.StartNew();
             try { ProcessLoaded(); } catch (Exception e) { DescentMod.Log.Error("[loot] process: " + e); }
+            Food.ApplyAll();
             DescentMod.Log.Msg($"[perf] scene processing took {sw.Elapsed.TotalMilliseconds:0.0} ms");
         }
 

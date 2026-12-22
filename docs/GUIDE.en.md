@@ -17,7 +17,7 @@ Choose **Struggle**, **Torment**, **Agony** or **Oblivion**. Changing any value 
 | Outer clothing | −35% | −70% | none | none |
 | Inner clothing | −35% | −35% | −70% | −70% |
 | Medicine | −35% | −35% | −70% | none |
-| Food | −35% | −35% | −70% | none |
+| World food: frequency and calories | −20% | −20% | −40% | −60% |
 | Harvestable Plant Availability | High | High | Medium | Medium |
 | Start gear | vanilla | no long johns and socks | minimal | minimal |
 | Matches per box | 10 | 8 | 6 | 4 |
@@ -28,6 +28,7 @@ Choose **Struggle**, **Torment**, **Agony** or **Oblivion**. Changing any value 
 | Rheumatic Joints: sprint speed | ×0.85 | ×0.80 | ×0.75 | ×0.70 |
 | Sleep: no healing for the first | 1 h | 2 h | 3 h | 4 h |
 | Movement speed bonus | +15% | +13% | +10% | +7% |
+| Starvation damage | ×1.5 | ×2 | ×2 | ×2.5 |
 | Container search | fast | accelerated | accelerated | accelerated |
 
 ## Afflictions
@@ -41,7 +42,7 @@ Their strength is tuned too:
 - **Broken Body**: damage multiplier ×1.0–2.0 (vanilla ×2.0). Birch Bark Tea still heals 3% and the Emergency Stim 10%. You do not heal while awake, only in sleep.
 - **Sour Stomach**: the cap on calories you can store is cut by 10–50% (vanilla 40%).
 - **Rheumatic Joints**: sprint speed ×0.5–1.0 (vanilla ×0.6).
-- **Starvation** damage ×2 (vanilla ×1).
+- **Starvation** damage ×1–3 (vanilla ×1).
 - **Sleep**: the first 0–5 hours of each sleep do not heal.
 - **Movement bonus**: walking, sprinting and crouching are 0–20% faster, to make long trips less tedious.
 
@@ -66,6 +67,7 @@ Loot is trimmed **by category**: −35%, −70% or nothing at all. It applies bo
 - **Heavy Hammer, Hacksaw, Bedroll**: there are few, but always some. Two of each are placed in two of three fixed regions (Hammer: Hushed River Valley / Ash Canyon / Blackrock; Hacksaw: Timberwolf Mountain / Desolation Point / Hushed River Valley; Bedroll: Mountain Town / Blackrock / Bleak Inlet). The rest go to other regions, at most one per region. Bedrolls can be turned off.
 - **Storm Lanterns**: all vanilla ones are removed; 4 (at −35%) or 3 (at −70%) are placed in different regions. In containers they disappear like tools.
 - **Sewing Kits and Whetstones**: as many as in vanilla, but worn: 65% or 30% condition.
+- **Food**: fewer food items in the world (including water bottles) by 20%, 40% or 60%. Ordinary found food that cannot be crafted (bars, chips, crackers, canned beans, peaches, sardines and tomato soup, MREs, sodas, peanut butter, maple syrup…) also has 20%, 40% or 60% fewer calories, rounded to tens (a candy bar: 250 → 200, 150 or 100). Both cuts multiply: at −60% the world holds about 16% of vanilla found-food calories. "None" (no found food at all) is available by hand, not in presets. Meat, fish, cooked dishes, cured meat, ingredients, vegetables and plants keep vanilla calories even when found. The calorie level is fixed for a world when it is created.
 - **Matches**: the same number of boxes, fewer matches in each (2–10 instead of 12).
 - **Containers** are trimmed the first time you open them. Anything you put in a container yourself is never touched.
 - **Harvestable plants**: Low / Medium / High, like in Custom mode.

@@ -5,6 +5,8 @@ namespace Descent
 {
     public enum Preset { Easy, Medium, Hard, Misery, Custom }
     public enum LootLevel { Vanilla, Minus35, Minus70, None }
+    // Їжа: −20% / −40% / −60% / немає. Назви Minus35/Minus70 лишились від старих рівнів — так їх пише Descent.json.
+    public enum FoodLevel { Vanilla, Minus35, Minus70, Minus60, None }
     // Інструменти й посуд не можна прибрати повністю.
     public enum ToolsLevel { Vanilla, Minus35, Minus70 }
     public enum PlantLevel { Low, Medium, High }
@@ -52,7 +54,7 @@ namespace Descent
         [Name("DSC_L_MEDS", Localize = true)] [Description("DSC_L_MEDS_D")]
         [Choice("DSC_LV_VAN", "DSC_LV_35", "DSC_LV_70", "DSC_LV_NONE", Localize = true)] public LootLevel Medicine = LootLevel.Minus35;
         [Name("DSC_L_FOOD", Localize = true)]
-        [Choice("DSC_LV_VAN", "DSC_LV_35", "DSC_LV_70", "DSC_LV_NONE", Localize = true)] public LootLevel Food = LootLevel.Minus35;
+        [Choice("DSC_LV_VAN", "DSC_LV_20", "DSC_LV_40", "DSC_LV_60", "DSC_LV_NONE", Localize = true)] public FoodLevel Food = FoodLevel.Minus35;
         [Name("GAMEPLAY_CustomModePlantSpawnFreq", Localize = true)] [Description("GAMEPLAY_CustomModeTooltipPlantSpawnFreq")]
         [Choice("GAMEPLAY_Low", "GAMEPLAY_Medium", "GAMEPLAY_High", Localize = true)] public PlantLevel Plants = PlantLevel.High;
         [Name("DSC_STARTLOOT", Localize = true)] [Description("DSC_STARTLOOT_D")]
@@ -120,7 +122,7 @@ namespace Descent
         {
             nameof(DayWeakConstitution), nameof(DaySourStomach), nameof(DayPoorCirculation), nameof(DayWeakJoints),
             nameof(DayUnsettledSleep), nameof(DayBrokenBody), nameof(HammerCount), nameof(HacksawCount), nameof(BedrollEnabled), nameof(BedrollCount), nameof(Tools),
-            nameof(OuterClothing), nameof(InnerClothing), nameof(Medicine), nameof(Food), nameof(Plants), nameof(StartLoot), nameof(MatchesPerBox), nameof(RandomStart), nameof(ContainerSearch), nameof(SourStomachPenalty), nameof(MoveBonusPercent), nameof(RheumaticSprint), nameof(SleepRegenDelayHours), nameof(CheatDeathLives), nameof(RespawnGraceDays), nameof(BrokenBodyDamage)
+            nameof(OuterClothing), nameof(InnerClothing), nameof(Medicine), nameof(Food), nameof(Plants), nameof(StartLoot), nameof(MatchesPerBox), nameof(RandomStart), nameof(ContainerSearch), nameof(SourStomachPenalty), nameof(MoveBonusPercent), nameof(RheumaticSprint), nameof(SleepRegenDelayHours), nameof(CheatDeathLives), nameof(RespawnGraceDays), nameof(BrokenBodyDamage), nameof(StarvationMultiplier)
         };
 
         protected override void OnChange(FieldInfo field, object oldValue, object newValue)
@@ -159,25 +161,25 @@ namespace Descent
                 case Preset.Easy:
                     Days(5, 15, 25, 35, 45, 55); Keys(7, 7, true, 5);
                     Tools = ToolsLevel.Minus35; OuterClothing = LootLevel.Minus35; InnerClothing = LootLevel.Minus35;
-                    Medicine = LootLevel.Minus35; Food = LootLevel.Minus35; Plants = PlantLevel.High;
+                    Medicine = LootLevel.Minus35; Food = FoodLevel.Minus35; Plants = PlantLevel.High; StarvationMultiplier = 1.5f;
                     StartLoot = StartLootLevel.Vanilla; MatchesPerBox = 10; RandomStart = true; ContainerSearch = SearchSpeed.Fast; SourStomachPenalty = 20; MoveBonusPercent = 15; RheumaticSprint = 0.85f; SleepRegenDelayHours = 1; CheatDeathLives = 3; RespawnGraceDays = GraceFor(3); BrokenBodyDamage = 1.6f;
                     break;
                 case Preset.Medium:
                     Days(5, 10, 20, 30, 30, 40); Keys(5, 5, true, 4);
                     Tools = ToolsLevel.Minus35; OuterClothing = LootLevel.Minus70; InnerClothing = LootLevel.Minus35;
-                    Medicine = LootLevel.Minus35; Food = LootLevel.Minus35; Plants = PlantLevel.High;
+                    Medicine = LootLevel.Minus35; Food = FoodLevel.Minus35; Plants = PlantLevel.High; StarvationMultiplier = 2f;
                     StartLoot = StartLootLevel.NoUnderwear; MatchesPerBox = 8; RandomStart = true; ContainerSearch = SearchSpeed.Accelerated; SourStomachPenalty = 25; MoveBonusPercent = 13; RheumaticSprint = 0.80f; SleepRegenDelayHours = 2; CheatDeathLives = 2; RespawnGraceDays = GraceFor(2); BrokenBodyDamage = 1.7f;
                     break;
                 case Preset.Hard:
                     Days(0, 5, 10, 25, 25, 35); Keys(4, 4, true, 2);
                     Tools = ToolsLevel.Minus70; OuterClothing = LootLevel.None; InnerClothing = LootLevel.Minus70;
-                    Medicine = LootLevel.Minus70; Food = LootLevel.Minus70; Plants = PlantLevel.Medium;
+                    Medicine = LootLevel.Minus70; Food = FoodLevel.Minus70; Plants = PlantLevel.Medium; StarvationMultiplier = 2f;
                     StartLoot = StartLootLevel.Minimal; MatchesPerBox = 6; RandomStart = true; ContainerSearch = SearchSpeed.Accelerated; SourStomachPenalty = 33; MoveBonusPercent = 10; RheumaticSprint = 0.75f; SleepRegenDelayHours = 3; CheatDeathLives = 1; RespawnGraceDays = GraceFor(1); BrokenBodyDamage = 1.8f;
                     break;
                 case Preset.Misery:
                     Days(0, 5, 10, 15, 15, 20); Keys(2, 2, false, 2);
                     Tools = ToolsLevel.Minus70; OuterClothing = LootLevel.None; InnerClothing = LootLevel.Minus70;
-                    Medicine = LootLevel.None; Food = LootLevel.None; Plants = PlantLevel.Medium;
+                    Medicine = LootLevel.None; Food = FoodLevel.Minus60; Plants = PlantLevel.Medium; StarvationMultiplier = 2.5f;
                     StartLoot = StartLootLevel.Minimal; MatchesPerBox = 4; RandomStart = true; ContainerSearch = SearchSpeed.Accelerated; SourStomachPenalty = 40; MoveBonusPercent = 7; RheumaticSprint = 0.70f; SleepRegenDelayHours = 4; CheatDeathLives = 0; RespawnGraceDays = GraceFor(0); BrokenBodyDamage = 1.9f;
                     break;
             }
@@ -204,6 +206,12 @@ namespace Descent
         internal static int Lanterns(ToolsLevel l) => l switch { ToolsLevel.Minus35 => 4, ToolsLevel.Minus70 => 3, _ => 0 };
 
         internal static float Keep(ToolsLevel l) => Keep((LootLevel)(int)l);
+
+        // Їжа: −20% / −40% / −60% (спавн і калорійність), «немає» — уся знайдена їжа прибирається (не в пресетах).
+        internal static float FoodKeep(FoodLevel l) => l switch
+        {
+            FoodLevel.Vanilla => 1f, FoodLevel.Minus35 => 0.80f, FoodLevel.Minus70 => 0.60f, FoodLevel.Minus60 => 0.40f, _ => 0f
+        };
 
         internal static float Keep(LootLevel l) => l switch
         {

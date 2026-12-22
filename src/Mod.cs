@@ -16,7 +16,7 @@ namespace Descent
     public class DescentMod : MelonMod
     {
         // Версія мода: MAJOR.MINOR.PATCH. Міняти тут (і в описі релізу).
-        public const string Version = "0.2.1";
+        public const string Version = "0.2.2";
 
         internal static DescentSettings S;
         internal static ModLog Log;
@@ -38,6 +38,9 @@ namespace Descent
         {
             Core.LastSceneInit = Time.unscaledTime;
             Log.Msg($"[scene] init {sceneName} | mode={Core.ModeName()} | lang={SafeLang()}");
+            // Головне меню: забуваємо дані попереднього сейву. Інакше до завантаження нового сейву життя, їжа
+            // й лут читали б чужий знімок, а після виходу без збереження — знімок новіший за сам сейв.
+            if (sceneName != null && sceneName.StartsWith("MainMenu")) State.Reset();
             Loot.OnSceneInitialized(sceneName);
             Tunables.Apply("scene " + sceneName);
         }
@@ -191,11 +194,23 @@ namespace Descent
             public bool GracePending { get; set; }   // щойно відродились, відлік ще не почато
             public float GraceUntil { get; set; }    // година гри, до якої недуги Страждання зняті (0 — ні)
             public int[] Days { get; set; }          // дні недуг цього сейву; null — старий сейв, беремо з налаштувань один раз
+            public int FoodRev { get; set; }         // 0 — старий сейв (їжа −35/−70), 1 — їжа −20/−40/−60 з калорійністю
         }
 
         internal static Snapshot Cur;
         internal static int Seed => Cur?.Seed ?? 0;
         private static string _loadedFor;
+
+        // Сейви до 0.2.2: їжа була −35% / −70% лише за спавном. Тепер −20% / −40% разом із калорійністю («немає» лишається).
+        // Ще не відвідані локації й не відкриті ящики підуть за новим рівнем; оброблені лишаються як є.
+        private static void MigrateFood()
+        {
+            if (Cur.FoodRev >= 1) return;
+            float old = Cur.Keep.TryGetValue("food", out var k) ? k : 1f;
+            float now = old >= 0.99f ? 1f : Math.Abs(old - 0.65f) < 0.01f ? 0.80f : Math.Abs(old - 0.30f) < 0.01f ? 0.60f : old;
+            Cur.Keep["food"] = now; Cur.FoodRev = 1; Save();
+            DescentMod.Log.Info($"[state] food level migrated for this save: keep {old} -> {now}");
+        }
 
         // Викликається, коли гравець уже в грі. Для нової гри створює знімок.
         internal static void Ensure()
@@ -207,7 +222,7 @@ namespace Descent
             try { raw = Data.Load("state"); } catch (Exception e) { DescentMod.Log.Warning("ModData load failed: " + e.Message); }
             if (!string.IsNullOrEmpty(raw))
             {
-                try { Cur = JsonSerializer.Deserialize<Snapshot>(raw); DescentMod.Log.Msg($"[state] loaded: seed {Cur.Seed}, processed {Cur.Processed.Count} locations"); return; }
+                try { Cur = JsonSerializer.Deserialize<Snapshot>(raw); DescentMod.Log.Msg($"[state] loaded: seed {Cur.Seed}, processed {Cur.Processed.Count} locations"); MigrateFood(); return; }
                 catch (Exception e) { DescentMod.Log.Warning("state parse failed: " + e.Message); }
             }
             var s = DescentMod.S;
@@ -222,15 +237,22 @@ namespace Descent
                 Lives = s.CheatDeathLives,
                 Lanterns = DescentSettings.Lanterns(s.Tools),
                 Days = Afflictions.SettingsDays(),
+                FoodRev = 1,
                 Keep = new Dictionary<string, float>
                 {
                     ["tools"] = DescentSettings.Keep(s.Tools), ["outer"] = DescentSettings.Keep(s.OuterClothing),
                     ["inner"] = DescentSettings.Keep(s.InnerClothing), ["meds"] = DescentSettings.Keep(s.Medicine),
-                    ["food"] = DescentSettings.Keep(s.Food)
+                    ["food"] = DescentSettings.FoodKeep(s.Food)
                 }
             };
             DescentMod.Log.Msg($"[state] NEW game plan: seed {Cur.Seed}, extra hammers {Cur.ExtraHammers}, hacksaws {Cur.ExtraHacksaws}, bedroll {(Cur.BedrollOn ? "on +" + Cur.ExtraBedrolls : "off")}, matches/box {Cur.MatchesPerBox}, lives {Cur.Lives}, lanterns {Cur.Lanterns}, keep {JsonSerializer.Serialize(Cur.Keep)}");
             Save();
+        }
+
+        internal static void Reset()
+        {
+            if (Cur != null) DescentMod.Log.Msg($"[state] reset (main menu), was {_loadedFor}");
+            Cur = null; _loadedFor = null;
         }
 
         internal static void Save()
