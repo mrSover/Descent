@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.5
+
+- F5 in game saves a backup of the current world's last save (save file and mod data) to `Mods/Descent_backups/<world>/<date_time>`; the 3 newest are kept. Works in all builds.
+- Thermoses are now in "Tools and cookware".
+- Fire and light items (flares, lamp fuel, firelogs, newspapers) are cut by half of the tools cut: −17.5% / −35%. Sticks, wood and breakable furniture are not touched.
+- New found foods (canned peas and carrots, the second canned beans, dried mangoes, pickled eggs and onions) follow the food spawn cut; their calories stay vanilla.
+- Deer and wolf carcasses placed in the world follow the plant level: they do not appear with a 50% / 25% / 0% chance (Low / Medium / High). Applies to locations not visited yet, also in existing worlds. Carcasses of killed animals are not touched.
+- Fix: items of mixed spawn groups are checked on every location load, not only on the first visit. Before, such a group could later show an item of a removed category (e.g. a coat with outer clothing set to none).
+
 ## 0.2.4
 
 - All settings are fixed in a world when it is created, except movement speed and search/plant-picking speed, which can be changed at any time. Saves from earlier versions fix their body settings on first load.

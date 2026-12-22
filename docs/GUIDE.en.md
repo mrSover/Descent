@@ -63,14 +63,15 @@ Vanilla Misery has no Cheat Death. The mod adds **0–3 lives** with **Interlope
 
 Loot is trimmed **by category**: −35%, −70% or nothing at all. It applies both to items lying in the world and to containers.
 
-- **Categories**: tools and cookware (prybar, simple and quality tools, can opener, cooking pot, skillet, recycled can), outer clothing (including hats), inner clothing, medicine, food. Tools and cookware cannot be removed completely.
+- **Categories**: tools and cookware (prybar, simple and quality tools, can opener, cooking pot, skillet, recycled can, thermos), outer clothing (including hats), inner clothing, medicine, food. Tools and cookware cannot be removed completely.
 - **Heavy Hammer, Hacksaw, Bedroll**: there are few, but always some. Two of each are placed in two of three fixed regions (Hammer: Hushed River Valley / Ash Canyon / Blackrock; Hacksaw: Timberwolf Mountain / Desolation Point / Hushed River Valley; Bedroll: Mountain Town / Blackrock / Bleak Inlet). The rest go to other regions, at most one per region. Bedrolls can be turned off.
 - **Storm Lanterns**: all vanilla ones are removed; 4 (at −35%) or 3 (at −70%) are placed in different regions. In containers they disappear like tools.
 - **Sewing Kits and Whetstones**: as many as in vanilla, but worn: 65% or 30% condition.
 - **Food**: fewer food items in the world (including water bottles) by 20%, 40% or 60%. Ordinary found food that cannot be crafted (bars, chips, crackers, canned beans, peaches, sardines and tomato soup, MREs, sodas, peanut butter, maple syrup…) also has 20%, 40% or 60% fewer calories, rounded to tens (a candy bar: 250 → 200, 150 or 100). Both cuts multiply: at −60% the world holds about 16% of vanilla found-food calories. "None" (no found food at all) is available by hand, not in presets. Meat, fish, cooked dishes, cured meat, ingredients, vegetables and plants keep vanilla calories even when found. The calorie level is fixed for a world when it is created.
 - **Matches**: the same number of boxes, fewer matches in each (2–10 instead of 12).
 - **Containers** are trimmed the first time you open them. Anything you put in a container yourself is never touched.
-- **Harvestable plants**: Low / Medium / High, like in Custom mode.
+- **Fire and light** (flares, lamp fuel, firelogs, newspapers) are cut by half of the tools cut: −17.5% or −35%. Sticks, wood and furniture that breaks down into wood are not touched.
+- **Harvestable plants**: Low / Medium / High, like in Custom mode. The same setting applies to deer and wolf carcasses already lying in the world: a carcass does not appear with a 50% / 25% / 0% chance. Carcasses of animals killed by you or by predators are not touched.
 - Not touched: the trader, Tales quest items, the Firestriker, the Magnifying Lens, Woodworking Tools, the Emergency Stim.
 
 ## Start
@@ -87,6 +88,12 @@ The same setting speeds up picking plants (mushrooms, rose hips, cattails…): v
 
 - **Fixed in a world when it is created**: everything except the two settings below. Changing them later affects only the next new world.
 - **Can be changed at any time, even in a running game**: movement speed bonus, container search and plant picking speed.
+
+## Backup on F5
+
+**F5** in game copies the **last save** of the current world to `Mods\Descent_backups\<world>\<date_time>`. The 3 newest backups are kept.
+
+To restore: quit the game, put the world file (`sandboxNN`) into `%LOCALAPPDATA%\Hinterland\TheLongDark\Survival` and `sandboxNN.moddata` into `Mods\ModData`, replacing the files. If Steam asks about a save conflict, choose the local files.
 
 ## Compatibility
 

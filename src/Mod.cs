@@ -16,7 +16,7 @@ namespace Descent
     public class DescentMod : MelonMod
     {
         // Версія мода: MAJOR.MINOR.PATCH. Міняти тут (і в описі релізу).
-        public const string Version = "0.2.4";
+        public const string Version = "0.2.5";
 
         internal static DescentSettings S;
         internal static ModLog Log;
@@ -52,6 +52,7 @@ namespace Descent
             Movement.Update();
             Health.SleepTrack();
             Tunables.Update();
+            Backup.Update();
 #if !BETA
             if (Input.GetKeyDown(KeyCode.F7)) Movement.ToggleBoost();
             if (Input.GetKeyDown(KeyCode.F6)) Loot.Report();

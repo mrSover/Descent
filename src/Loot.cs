@@ -30,8 +30,23 @@ namespace Descent
             using var st = typeof(Loot).Assembly.GetManifestResourceStream("descent_spots.json");
             using var rd = new StreamReader(st);
             D = JsonSerializer.Deserialize<DataFile>(rd.ReadToEnd());
+            foreach (var kv in ExtraCats) D.cats[kv.Key] = kv.Value;
             DescentMod.Log.Msg($"[loot] data: fixed {D.@fixed.Count}, key {D.key.Count}, cats {D.cats.Count}");
         }
+
+        // Доповнення до бази категорій.
+        // Термоси — «інструменти»; нова їжа — «їжа» (лише спавн, калорійність ванільна);
+        // «fire» — фаєри, пальне для лампи, паливні брикети, газети: урізаються на половину урізання інструментів.
+        // Гілки, деревину, колоди й меблі, що розбираються на деревину, не чіпаємо.
+        private static readonly Dictionary<string, string> ExtraCats = new()
+        {
+            ["InsulatedFlask_A"] = "tools", ["InsulatedFlask_B"] = "tools", ["InsulatedFlask_C"] = "tools", ["InsulatedFlask_D"] = "tools",
+            ["InsulatedFlask_E"] = "tools", ["InsulatedFlask_F"] = "tools", ["InsulatedFlask_G"] = "tools",
+            ["CannedPeasAndCarrots"] = "food", ["CannedBeansB"] = "food", ["DriedMangos"] = "food",
+            ["Pickled_Eggs"] = "food", ["Pickled_Onions"] = "food",
+            ["FlareA"] = "fire", ["BlueFlare"] = "fire", ["LampFuel"] = "fire", ["LampFuelFull"] = "fire",
+            ["Firelog"] = "fire", ["Newsprint"] = "fire", ["NewsprintRoll"] = "fire",
+        };
 
         internal static string Cat(string goName)
         {
@@ -87,8 +102,11 @@ namespace Descent
             return State.Cur.Lanterns;
         }
 
-        internal static float Keep(string cat) =>
-            cat == null || State.Cur == null || !State.Cur.Keep.TryGetValue(cat, out var k) ? 1f : k;
+        internal static float Keep(string cat)
+        {
+            if (cat == "fire") return 1f - (1f - Keep("tools")) / 2f;   // −35% → −17.5%, −70% → −35%
+            return cat == null || State.Cur == null || !State.Cur.Keep.TryGetValue(cat, out var k) ? 1f : k;
+        }
 
         // ---------- План ----------
         private static void EnsurePlan()
@@ -224,7 +242,8 @@ namespace Descent
             {
                 // Перехід між локаціями або в меню: попередні групи «K з N» вивантажено. Кеш тримається за адресами
                 // об'єктів, які гра може видати новим групам, тож очищаємо, щоб нова група не взяла чуже K.
-                GroupLog.Clear(); MixedGroups.Clear(); _pending.Clear();
+                GroupLog.Clear(); MixedGroups.Clear(); _pending.Clear(); _mixed.Clear();
+                Carcass.Reset();
                 return;
             }
             _processAt = Time.unscaledTime + 3f; // чекаємо, поки довантажаться сцени і групи «K з N» виберуть свої предмети
@@ -273,9 +292,54 @@ namespace Descent
                 DescentMod.Log.Msg($"[loot] pending group items: scaled {scaled}, roll keep {keep}, roll removed {del}, gone/inactive {gone}, timeout {timeout}, left {_pending.Count}");
         }
 
+        // Змішана група («K з N» з предметами різних категорій) вибирає предмети заново при кожному завантаженні локації,
+        // тож предмет, вимкнений під час першого відвідування, може з'явитися пізніше. Після кожного рішення такої групи
+        // перевіряємо увімкнені предмети тим самим детермінованим кидком, що й при першому відвідуванні.
+        private static readonly List<(RandomSpawnObject grp, float at)> _mixed = new();
+
+        internal static void MixedDecided(RandomSpawnObject rso)
+        {
+            if (rso != null && MixedGroups.Contains(rso.Pointer)) _mixed.Add((rso, Time.unscaledTime + 0.5f));
+        }
+
+        private static void UpdateMixed()
+        {
+            if (_mixed.Count == 0) return;
+            for (int i = _mixed.Count - 1; i >= 0; i--)
+            {
+                var m = _mixed[i];
+                if (Time.unscaledTime < m.at) continue;
+                _mixed.RemoveAt(i);
+                try
+                {
+                    if (m.grp == null || m.grp.m_ObjectList == null) continue;
+                    foreach (var go in m.grp.m_ObjectList)
+                    {
+                        if (go == null || !go.activeInHierarchy) continue;
+                        foreach (var gi in go.GetComponentsInChildren<GearItem>(false))
+                        {
+                            if (gi == null || gi.m_InPlayerInventory || gi.m_InsideContainer || QuestItem(gi) != null) continue;
+                            string name = Core.GearName(gi.gameObject.name);
+                            if (Matches.Is(name)) continue;
+                            string cat = Cat(gi.gameObject.name);
+                            if (cat == null || cat == "cond" || Replaced(cat) || Keep(cat) >= 1f) continue;
+                            string sb = Core.SceneBase(gi.gameObject.scene.name);
+                            var pos = gi.transform.position;
+                            double r = Core.Hash01($"{State.Seed}|u|{sb}|{name}|{pos.x:0.0}|{pos.z:0.0}");
+                            if (r < Keep(cat)) { DescentMod.Log.Msg($"[loot] mixed group @ {sb}: keep {name} ({cat})"); continue; }
+                            DescentMod.Log.Msg($"[loot] mixed group @ {sb}: remove {name} ({cat}) @ {Core.P(pos)}");
+                            GearManager.DestroyGearObject(gi);
+                        }
+                    }
+                }
+                catch (Exception e) { DescentMod.Log.Warning("[loot] mixed group: " + e.Message); }
+            }
+        }
+
         internal static void Update()
         {
             UpdatePending();
+            UpdateMixed();
             if (_processAt < 0 || Time.unscaledTime < _processAt) return;
             _processAt = -1f;
             if (!Core.Active() || !Core.InGame()) return;
@@ -587,7 +651,7 @@ namespace Descent
         private static void Postfix(RandomSpawnObject __instance, ref int __result)
         {
             if (!Core.Active() || !Loot.Ready() || State.Attached) return;
-            try { __result = Loot.ScaleGroup(__instance, __result); Loot.GroupDecided(); }
+            try { __result = Loot.ScaleGroup(__instance, __result); Loot.GroupDecided(); Loot.MixedDecided(__instance); }
             catch (Exception e) { DescentMod.Log.Warning("[loot] group: " + e.Message); }
         }
     }

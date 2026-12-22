@@ -2,7 +2,7 @@
 
 Maintenance and change guide for the mod. Українська версія: [DEVELOPER.uk.md](DEVELOPER.uk.md).
 
-- Mod version: **0.2.4** (`src/Mod.cs` → `Version`)
+- Mod version: **0.2.5** (`src/Mod.cs` → `Version`)
 - Game: The Long Dark **2.61**, Unity 6, IL2CPP
 - Loader: MelonLoader **0.7.2**, target `net6.0`, Harmony patches
 - Dependencies (mods): **ModSettings 2.2.6** (settings menu), **ModData 1.6.5** (per-save state)
@@ -168,6 +168,16 @@ Categories (from `cats` in the data file): `tools`, `outer`, `inner`, `meds`, `f
 **Attaching an old world** (`AttachOldWorld`, one-shot): `State.Ensure()` on a save with no mod data that was not just created calls `State.Attach()` if the toggle is on (or `State.CheckAttach()` from `Tunables.Update` when it is turned on in-game). The snapshot gets `Attached = true`: `Patch_MiseryUpdate` lets the vanilla Misery manager run (vanilla affliction schedule), `OnRespawn` skips the respite, `Loot.Update` skips location processing, `Patch_GroupK` and `Patch_Plants` do nothing. Containers, food calories, tunables, lives and speeds apply. `ConsumeAttach()` turns the toggle off (and saves Descent.json) on the next loaded world of any kind. While the toggle is on, settings that do not apply are hidden (`NotForOldWorld`).
 
 **Searched containers**: `Patch_ContainerOpen` (prefix of `Container.BeginContainerOpen`) adds a container to `State.Trimmed` if the game already marked it inspected (`IsInspected()` and not `m_StartInspected`), so it is never trimmed.
+
+**Extra categories** (`Loot.ExtraCats`, added on top of the data file): thermoses (`InsulatedFlask_A`–`G`) → `tools`; new foods (`CannedPeasAndCarrots`, `CannedBeansB`, `DriedMangos`, `Pickled_Eggs`, `Pickled_Onions`) → `food` (spawn only, vanilla calories); `fire` (`FlareA`, `BlueFlare`, `LampFuel`, `LampFuelFull`, `Firelog`, `Newsprint`, `NewsprintRoll`) — keep = 1 − (1 − tools keep) / 2, i.e. −17.5% / −35%. Sticks, wood, logs and breakable furniture are never touched. `fire` has no setting of its own.
+
+**Mixed groups on every load**: a mixed "K of N" group re-picks its items on each scene load, so an item that was inactive on the first visit could appear later. After every decision of a mixed group (`Loot.MixedDecided` → `UpdateMixed`, 0.5 s later) its active members get the same deterministic roll as on the first visit (`Seed|u|scene|name|x|z`).
+
+**Carcasses (`Carcass.cs`)**: placed deer/wolf `BodyHarvest` objects have a vanilla spawn chance rolled once and saved (`m_RolledSpawnChance`). A prefix on `BodyHarvest.Update` lowers `m_SpawnChance` before that roll by the world's plant level: Low −50%, Medium −25%, High 0. Already rolled carcasses (visited locations) are left alone; objects with `BaseAi` (killed animals), gear carcasses, mission carcasses and attached worlds are skipped. Untested in game as of 0.2.5: check `[carcass]` lines.
+
+### 4.7a Backup (`Backup.cs`, both builds)
+
+F5 copies the current slot file (`%LOCALAPPDATA%/Hinterland/TheLongDark/Survival/<slot>`) and `Mods/ModData/<slot>.moddata` to `Mods/Descent_backups/<slot>/<yyyy-MM-dd_HH-mm-ss>/`, waits up to 15 s while `SaveGameSystem.IsAsyncSavePending`, keeps the 3 newest per slot and shows a HUD message. It copies the last save on disk, not the current moment.
 
 ### 4.7 Start gear (`StartLoot.cs`)
 Only removes from the vanilla Misery set (never adds beyond it), except Minimal:

@@ -33,7 +33,7 @@ namespace Descent
 
             ["DSC_SEC_LOOT"] = new[] { "World loot", "Лут в мире", "Лут у світі" },
             ["DSC_L_TOOLS"] = new[] { "Tools and cookware", "Инструменты и посуда", "Інструменти і посуд" },
-            ["DSC_L_TOOLS_D"] = new[] { "Prybar, simple and quality tools, can opener, cooking pot, skillet, recycled can. Sewing kits and whetstones are found in worse condition.", "Гвоздодёр, простые и качественные инструменты, консервный нож, котелок, сковорода, пустая банка. Ухудшение состояния швейных наборов и точильных камней.", "Лом, прості та якісні інструменти, консервний ніж, каструля, сковорідка, бляшанка. Погіршення стану швейних наборів і точильних каменів." },
+            ["DSC_L_TOOLS_D"] = new[] { "Prybar, simple and quality tools, can opener, cooking pot, skillet, recycled can, thermos. Sewing kits and whetstones are found in worse condition.", "Гвоздодёр, простые и качественные инструменты, консервный нож, котелок, сковорода, пустая банка, термос. Ухудшение состояния швейных наборов и точильных камней.", "Лом, прості та якісні інструменти, консервний ніж, каструля, сковорідка, бляшанка, термос. Погіршення стану швейних наборів і точильних каменів." },
             ["DSC_L_OUTER"] = new[] { "Outer clothing", "Верхняя одежда", "Верхній одяг" },
             ["DSC_L_OUTER_D"] = new[] { "Coats, pants, boots, gloves, hats — can be crafted.", "Куртки, штаны, ботинки, перчатки, шапки — можно скрафтить.", "Куртки, штани, черевики, рукавиці, шапки — можна скрафтити." },
             ["DSC_L_INNER"] = new[] { "Inner clothing", "Нижняя одежда", "Спідній одяг" },
@@ -41,6 +41,8 @@ namespace Descent
             ["DSC_L_MEDS"] = new[] { "Medicine", "Лекарства", "Ліки" },
             ["DSC_L_MEDS_D"] = new[] { "Except the emergency stim.", "Кроме адреналина.", "Крім стимулятора." },
             ["DSC_L_FOOD_D"] = new[] { "Fewer found food items; ordinary found food that cannot be crafted has fewer calories. Meat, fish, cooked dishes and plants keep vanilla calories.", "Меньше найденной еды; у обычной найденной еды, которую нельзя скрафтить, меньше калорий. Мясо, рыба, приготовленные блюда и растения сохраняют ванильную калорийность.", "Менше знайденої їжі; у звичайної знайденої їжі, яку не можна скрафтити, менше калорій. М'ясо, риба, приготовані страви й рослини зберігають ванільну калорійність." },
+            ["DSC_BK_OK"] = new[] { "Descent: backup saved (game save from {0})", "Descent: бэкап сохранён (сохранение игры от {0})", "Descent: бекап збережено (збереження гри від {0})" },
+            ["DSC_BK_FAIL"] = new[] { "Descent: backup failed, see the MelonLoader log", "Descent: бэкап не удался, см. лог MelonLoader", "Descent: бекап не вдався, див. лог MelonLoader" },
             ["DSC_OLD_LOOT"] = new[] { "Old world: applies only to containers not opened yet.", "Старый мир: действует только на ещё не открытые ящики.", "Старий світ: діє лише на ще не відкриті ящики." },
             ["DSC_OLD_FOOD"] = new[] { "Old world: the number of items is cut only in containers not opened yet; calories change for all such food, including what you carry.", "Старый мир: количество урезается только в ещё не открытых ящиках; калорийность меняется у всей такой еды, включая ту, что в рюкзаке.", "Старий світ: кількість урізається лише в ще не відкритих ящиках; калорійність змінюється в усієї такої їжі, включно з тією, що в рюкзаку." },
             ["DSC_L_FOOD"] = new[] { "World food: frequency and calories", "Частота и калорийность еды в мире", "Частота і калорійність їжі у світі" },
