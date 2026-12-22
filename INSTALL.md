@@ -2,7 +2,7 @@
 
 How the mod plays (all mechanics): [English](docs/GUIDE.en.md) · [Українською](docs/GUIDE.uk.md) · [По-русски](docs/GUIDE.ru.md)
 
-Mod version: **0.2.2**
+Mod version: **0.2.3**
 
 A mod for The Long Dark **2.61**. It works only in the **Misery** experience mode; other modes are not changed.
 
@@ -33,7 +33,7 @@ ModSettings provides the settings menu, ModData stores the mod's state inside yo
    - Both are also on https://tldmods.net/
 3. Start the game → **Options → Mod Settings → Descent: New Difficulties**. Choose a difficulty preset
    (Struggle / Torment / Agony / Oblivion) or tune it by hand.
-4. Start a **new** game in **Misery** mode.
+4. Start a **new** game in **Misery** mode. Misery saves started without the mod stay vanilla.
 
 Loot, key items, matches, start gear and start region are decided when a new game is created; the rest applies immediately. Details: [player guide](docs/GUIDE.en.md).
 

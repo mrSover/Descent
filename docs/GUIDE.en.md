@@ -91,3 +91,5 @@ The same setting speeds up picking plants (mushrooms, rose hips, cattails…): v
 ## Compatibility
 
 Do not use together with **MiseryModePlus** — both change Misery.
+
+The mod works only in Misery worlds **created with it**. Misery saves started without the mod stay vanilla.

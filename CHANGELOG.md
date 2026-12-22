@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- The mod works only in Misery worlds created with it. Misery saves started without the mod stay vanilla (before, the mod treated them as a new world: trimmed loot on the next visit, applied missed afflictions at once).
+
 ## 0.2.2
 
 - World food is reworked: "World food: frequency and calories". Levels −20% / −40% / −60% cut both the number of found food items (water bottles included) and the calories of ordinary found food that cannot be crafted (bars, chips, crackers, airline meals, MRE, canned beans, peaches, sardines, tomato soup, dog food, condensed milk, peanut butter, maple syrup, sodas), rounded to tens. Meat, fish, cooked dishes, cured meat, ingredients, vegetables and plants keep vanilla calories. "None" stays as a manual option, not used by presets.

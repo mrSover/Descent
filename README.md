@@ -7,7 +7,7 @@ A difficulty overhaul for **The Long Dark** that reworks the **Misery** mode: fo
 - Game: The Long Dark **2.61**
 - Loader: **MelonLoader 0.7.2**
 - Requires: **ModSettings**, **ModData**
-- Version: **0.2.2** (beta)
+- Version: **0.2.3** (beta)
 
 ## Features
 
@@ -29,6 +29,7 @@ See [INSTALL.md](INSTALL.md). In short: MelonLoader 0.7.2, then `ModSettings.dll
 ## Compatibility
 
 - Do not use together with **MiseryModePlus** — both change Misery.
+- Works only in Misery worlds created with the mod; older Misery saves stay vanilla.
 - Loot changes apply to new games; saves started before installing keep their world.
 
 ## Building from source

@@ -16,7 +16,7 @@ namespace Descent
     public class DescentMod : MelonMod
     {
         // Версія мода: MAJOR.MINOR.PATCH. Міняти тут (і в описі релізу).
-        public const string Version = "0.2.2";
+        public const string Version = "0.2.3";
 
         internal static DescentSettings S;
         internal static ModLog Log;
@@ -116,10 +116,10 @@ namespace Descent
             try { return ExperienceModeManager.GetCurrentExperienceModeType().ToString(); } catch { return "?"; }
         }
 
-        // Мод діє лише в режимі «Страждання» і коли увімкнений.
+        // Мод діє лише в режимі «Страждання», коли увімкнений, і лише у світах, створених із модом.
         internal static bool Active()
         {
-            if (DescentMod.S == null || !DescentMod.S.Enabled) return false;
+            if (DescentMod.S == null || !DescentMod.S.Enabled || State.Foreign) return false;
             try { return ExperienceModeManager.GetCurrentExperienceModeType() == ExperienceModeType.Misery; }
             catch { return false; }
         }
@@ -201,6 +201,11 @@ namespace Descent
         internal static int Seed => Cur?.Seed ?? 0;
         private static string _loadedFor;
 
+        // Поточний сейв створено без мода — мод його не чіпає.
+        internal static bool Foreign;
+        // Слот, який гра щойно створила для нової гри (SaveGameSystem.GenerateNewSaveName).
+        internal static string NewSlot;
+
         // Сейви до 0.2.2: їжа була −35% / −70% лише за спавном. Тепер −20% / −40% разом із калорійністю («немає» лишається).
         // Ще не відвідані локації й не відкриті ящики підуть за новим рівнем; оброблені лишаються як є.
         private static void MigrateFood()
@@ -216,14 +221,21 @@ namespace Descent
         internal static void Ensure()
         {
             string slot = SlotName();
-            if (Cur != null && _loadedFor == slot) return;
-            _loadedFor = slot;
+            if ((Cur != null || Foreign) && _loadedFor == slot) return;
+            _loadedFor = slot; Cur = null; Foreign = false;
             string raw = null;
             try { raw = Data.Load("state"); } catch (Exception e) { DescentMod.Log.Warning("ModData load failed: " + e.Message); }
             if (!string.IsNullOrEmpty(raw))
             {
                 try { Cur = JsonSerializer.Deserialize<Snapshot>(raw); DescentMod.Log.Msg($"[state] loaded: seed {Cur.Seed}, processed {Cur.Processed.Count} locations"); MigrateFood(); return; }
                 catch (Exception e) { DescentMod.Log.Warning("state parse failed: " + e.Message); }
+            }
+            // Даних мода немає. Це новий світ, лише якщо гра щойно створила цей слот; інакше — старий сейв без мода.
+            if (slot != NewSlot)
+            {
+                Foreign = true;
+                DescentMod.Log.Info($"[state] save {slot} was created without the mod — the mod stays off for it");
+                return;
             }
             var s = DescentMod.S;
             Cur = new Snapshot
@@ -251,8 +263,8 @@ namespace Descent
 
         internal static void Reset()
         {
-            if (Cur != null) DescentMod.Log.Msg($"[state] reset (main menu), was {_loadedFor}");
-            Cur = null; _loadedFor = null;
+            if (Cur != null || Foreign) DescentMod.Log.Msg($"[state] reset (main menu), was {_loadedFor}");
+            Cur = null; _loadedFor = null; Foreign = false;
         }
 
         internal static void Save()
@@ -264,6 +276,17 @@ namespace Descent
         internal static string SlotName()
         {
             try { return SaveGameSystem.GetCurrentSaveName(); } catch { return "?"; }
+        }
+    }
+
+    // Гра створює ім'я слота лише для нової гри — так ми відрізняємо новий світ від старого сейву без мода.
+    [HarmonyLib.HarmonyPatch(typeof(SaveGameSystem), nameof(SaveGameSystem.GenerateNewSaveName))]
+    internal static class Patch_NewSaveName
+    {
+        private static void Postfix(string __result)
+        {
+            State.NewSlot = __result;
+            DescentMod.Log.Msg($"[state] new game slot: {__result}");
         }
     }
 }
