@@ -280,7 +280,9 @@ namespace Descent
             _processAt = -1f;
             if (!Core.Active() || !Core.InGame()) return;
             var sw = System.Diagnostics.Stopwatch.StartNew();
-            try { ProcessLoaded(); } catch (Exception e) { DescentMod.Log.Error("[loot] process: " + e); }
+            // Підключений старий світ: локації не чіпаємо, лише калорійність і ящики.
+            if (!(Loot.Ready() && State.Attached))
+                try { ProcessLoaded(); } catch (Exception e) { DescentMod.Log.Error("[loot] process: " + e); }
             Food.ApplyAll();
             DescentMod.Log.Msg($"[perf] scene processing took {sw.Elapsed.TotalMilliseconds:0.0} ms");
         }
@@ -520,11 +522,30 @@ namespace Descent
             return true;
         }
 
+        private static string ContainerKey(Container c)
+        {
+            var cp = c.transform.position;
+            return $"{Core.SceneBase(c.gameObject.scene.name)}|{c.name}|{cp.x:0.0}|{cp.y:0.0}|{cp.z:0.0}";
+        }
+
+        // Ящик, який гра вже позначила обшуканим (наприклад, у старому світі до підключення), не урізаємо ніколи.
+        internal static void MarkIfSearched(Container c)
+        {
+            try
+            {
+                if (!c.IsInspected() || c.m_StartInspected) return;
+                string key = ContainerKey(c);
+                if (State.Cur.Trimmed.Contains(key)) return;
+                State.Cur.Trimmed.Add(key); State.Save();
+                DescentMod.Log.Msg($"[loot] container {c.name} @ {c.gameObject.scene.name}: already searched before — never trimmed");
+            }
+            catch (Exception e) { DescentMod.Log.Warning("[loot] searched check: " + e.Message); }
+        }
+
         internal static void TrimContainer(Container c, string via)
         {
             if (!_trimmed.Add(c.GetInstanceID())) return;
-            var cp = c.transform.position;
-            string key = $"{Core.SceneBase(c.gameObject.scene.name)}|{c.name}|{cp.x:0.0}|{cp.y:0.0}|{cp.z:0.0}";
+            string key = ContainerKey(c);
             if (State.Cur.Trimmed.Contains(key)) return;      // уже бачили в цьому сейві
             // Перше відкриття: гра щойно наповнила ящик. Позначаємо НАВІТЬ порожній — інакше потім урізали б речі,
             // які гравець сам туди поклав.
@@ -565,7 +586,7 @@ namespace Descent
     {
         private static void Postfix(RandomSpawnObject __instance, ref int __result)
         {
-            if (!Core.Active() || !Loot.Ready()) return;
+            if (!Core.Active() || !Loot.Ready() || State.Attached) return;
             try { __result = Loot.ScaleGroup(__instance, __result); Loot.GroupDecided(); }
             catch (Exception e) { DescentMod.Log.Warning("[loot] group: " + e.Message); }
         }
@@ -583,6 +604,17 @@ namespace Descent
         }
     }
 
+    // Початок відкриття: чи гра вже позначила ящик обшуканим (до того, як цей обшук його позначить).
+    [HarmonyPatch(typeof(Container), nameof(Container.BeginContainerOpen))]
+    internal static class Patch_ContainerOpen
+    {
+        private static void Prefix(Container __instance)
+        {
+            if (!Core.Active() || !Loot.Ready()) return;
+            Loot.MarkIfSearched(__instance);
+        }
+    }
+
     // ShowContainerContents не патчимо: на момент виклику ящик ще порожній (гра наповнює його всередині).
 
     [HarmonyPatch(typeof(ExperienceModeManager), nameof(ExperienceModeManager.GetCustomPlantSpawnModifier))]
@@ -591,8 +623,8 @@ namespace Descent
         private static bool _logged;
         private static void Postfix(ref float __result)
         {
-            if (!Core.Active()) return;
-            float v = DescentSettings.PlantModifier(DescentMod.S.Plants);
+            if (!Core.Active() || State.Attached) return;
+            float v = DescentSettings.PlantModifier((PlantLevel)State.B.Plants);
             if (!_logged) { _logged = true; DescentMod.Log.Msg($"[plants] GetCustomPlantSpawnModifier called: vanilla {__result} -> {v}"); }
             __result = v;
         }

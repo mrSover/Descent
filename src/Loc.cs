@@ -14,7 +14,9 @@ namespace Descent
             ["DSC_ENABLED"] = new[] { "Enable Descent", "Включить Descent", "Увімкнути Descent" },
             ["DSC_ENABLED_D"] = new[] { "Changes the Misery experience. Other modes are not affected.", "Меняет режим «Страдания». Другие режимы не затрагиваются.", "Змінює режим «Страждання». Інші режими не змінюються." },
             ["DSC_PRESET"] = new[] { "Preset", "Пресет", "Пресет" },
-            ["DSC_PRESET_D"] = new[] { "Sets affliction days and loot at once. Any field can still be changed by hand.", "Сразу задаёт дни недугов и лут. Любое поле можно изменить вручную.", "Одразу задає дні ефектів і лут. Будь-яке поле можна змінити вручну." },
+            ["DSC_PRESET_D"] = new[] { "Sets affliction days and loot at once. Any field can still be changed by hand. Settings are fixed in a world when it is created or attached; later only movement and search speed can be changed.", "Сразу задаёт дни недугов и лут. Любое поле можно изменить вручную. Настройки фиксируются в мире при его создании или подключении; потом можно менять только скорость передвижения и обыска.", "Одразу задає дні ефектів і лут. Будь-яке поле можна змінити вручну. Налаштування фіксуються у світі при його створенні або підключенні; потім можна змінювати лише швидкість пересування й обшуку." },
+            ["DSC_ATTACH"] = new[] { "Attach to an old world", "Подключить к старому миру", "Підключити до старого світу" },
+            ["DSC_ATTACH_D"] = new[] { "One time. The next loaded Misery world started without the mod gets the mod's rules: affliction strength, body, sleep, Cheat Death, speeds, food calories and loot in containers not opened yet. Affliction schedule, locations, plants and matches stay vanilla. Turns itself off after the next loaded world.", "Один раз. Следующий загруженный мир «Страдания», начатый без мода, получает правила мода: сила недугов, тело, сон, Обмануть смерть, скорости, калорийность еды и лут в ещё не открытых ящиках. График недугов, локации, растения и спички остаются ванильными. Выключается сам после следующего загруженного мира.", "Один раз. Наступний завантажений світ «Страждання», початий без мода, отримує правила мода: сила недуг, тіло, сон, Обдурити смерть, швидкості, калорійність їжі та лут у ще не відкритих ящиках. Графік недуг, локації, рослини й сірники лишаються ванільними. Вимикається сам після наступного завантаженого світу." },
             ["DSC_P_EASY"] = new[] { "Struggle", "Борьба", "Боротьба" },
             ["DSC_P_MEDIUM"] = new[] { "Torment", "Мучения", "Муки" },
             ["DSC_P_HARD"] = new[] { "Agony", "Агония", "Агонія" },
@@ -38,6 +40,9 @@ namespace Descent
             ["DSC_L_INNER_D"] = new[] { "Shirts, sweaters, long johns, socks — cannot be crafted.", "Рубашки, свитеры, термобельё, носки — не крафтятся.", "Сорочки, светри, термобілизна, шкарпетки — не крафтяться." },
             ["DSC_L_MEDS"] = new[] { "Medicine", "Лекарства", "Ліки" },
             ["DSC_L_MEDS_D"] = new[] { "Except the emergency stim.", "Кроме адреналина.", "Крім стимулятора." },
+            ["DSC_L_FOOD_D"] = new[] { "Fewer found food items; ordinary found food that cannot be crafted has fewer calories. Meat, fish, cooked dishes and plants keep vanilla calories.", "Меньше найденной еды; у обычной найденной еды, которую нельзя скрафтить, меньше калорий. Мясо, рыба, приготовленные блюда и растения сохраняют ванильную калорийность.", "Менше знайденої їжі; у звичайної знайденої їжі, яку не можна скрафтити, менше калорій. М'ясо, риба, приготовані страви й рослини зберігають ванільну калорійність." },
+            ["DSC_OLD_LOOT"] = new[] { "Old world: applies only to containers not opened yet.", "Старый мир: действует только на ещё не открытые ящики.", "Старий світ: діє лише на ще не відкриті ящики." },
+            ["DSC_OLD_FOOD"] = new[] { "Old world: the number of items is cut only in containers not opened yet; calories change for all such food, including what you carry.", "Старый мир: количество урезается только в ещё не открытых ящиках; калорийность меняется у всей такой еды, включая ту, что в рюкзаке.", "Старий світ: кількість урізається лише в ще не відкритих ящиках; калорійність змінюється в усієї такої їжі, включно з тією, що в рюкзаку." },
             ["DSC_L_FOOD"] = new[] { "World food: frequency and calories", "Частота и калорийность еды в мире", "Частота і калорійність їжі у світі" },
             ["DSC_L_COOK"] = new[] { "Cookware", "Посуда", "Посуд" },
             ["DSC_L_COOK_D"] = new[] { "Cooking pots, skillets, recycled cans.", "Кастрюли, сковороды, жестяные банки.", "Каструлі, пательні, бляшанки." },
@@ -55,7 +60,7 @@ namespace Descent
             ["DSC_SL_MIN"] = new[] { "Minimal", "Минимум", "Мінімум" },
             ["DSC_SL_NONE"] = new[] { "Nothing", "Ничего", "Нічого" },
             ["DSC_LIVES"] = new[] { "{GAMEPLAY_CheatDeath}: lives", "{GAMEPLAY_CheatDeath}: жизней", "{GAMEPLAY_CheatDeath}: життів" },
-            ["DSC_LIVES_D"] = new[] { "Misery has none in vanilla. Rules as in Interloper: recovery camp, lost items, temporary affliction. Applied at new game.", "В ванильном Страдании их нет. Правила как в Незваном госте: лагерь восстановления, потеря вещей, временная хворь. Применяется при новой игре.", "У ванільному Стражданні їх немає. Правила як у Незваному гості: табір відновлення, втрата речей, тимчасова недуга. Застосовується при новій грі." },
+            ["DSC_LIVES_D"] = new[] { "Misery has none in vanilla. Rules as in Interloper: recovery camp, lost items, temporary affliction.", "В ванильном Страдании их нет. Правила как в Незваном госте: лагерь восстановления, потеря вещей, временная хворь.", "У ванільному Стражданні їх немає. Правила як у Незваному гості: табір відновлення, втрата речей, тимчасова недуга." },
             ["DSC_GRACE"] = new[] { "{GAMEPLAY_CheatDeath}: respite (days)", "{GAMEPLAY_CheatDeath}: передышка (дней)", "{GAMEPLAY_CheatDeath}: перепочинок (днів)" },
             ["DSC_GRACE_D"] = new[] { "After respawn all Misery afflictions are lifted and return together after this many days. 0 = right away.", "После возрождения все хвори Страдания снимаются и возвращаются вместе через столько дней. 0 = сразу.", "Після відродження всі недуги Страждання знімаються і повертаються разом через стільки днів. 0 = одразу." },
             ["DSC_MATCHES"] = new[] { "Matches per box", "Спичек в коробке", "Сірників у коробці" },
@@ -90,11 +95,6 @@ namespace Descent
             ["DSC_RANDSTART"] = new[] { "Random start location", "Случайное место старта", "Випадкове місце старту" },
             ["DSC_RANDSTART_D"] = new[] { "Start region is picked from the Interloper list.", "Регион старта выбирается из списка Незваного гостя.", "Регіон старту вибирається зі списку Незваного гостя." },
 
-            ["DSC_SEC_DEBUG"] = new[] { "Debug", "Отладка", "Налагодження" },
-            ["DSC_TIMEUNIT"] = new[] { "Affliction time unit", "Единица времени недугов", "Одиниця часу ефектів" },
-            ["DSC_TIMEUNIT_D"] = new[] { "Minutes = in-game minutes instead of days, for testing.", "Минуты = игровые минуты вместо дней, для теста.", "Хвилини = ігрові хвилини замість днів, для тесту." },
-            ["DSC_TU_DAYS"] = new[] { "Days", "Дни", "Дні" },
-            ["DSC_TU_MIN"] = new[] { "Minutes (test)", "Минуты (тест)", "Хвилини (тест)" },
         };
 
         internal static int LangIndex()
@@ -130,6 +130,37 @@ namespace Descent
             if (key == null || !key.StartsWith("DSC_") || !T.TryGetValue(key, out var v)) return false;
             text = Expand(v[LangIndex()]);
             return true;
+        }
+    }
+
+    // Поки ввімкнено «Підключити до старого світу», до підказок луту дописуємо, що діє лише на невідкриті ящики.
+    // ModSettings бере текст підказки один раз при побудові меню, тож дописуємо в мітку під час показу.
+    [HarmonyPatch]
+    internal static class Patch_ModSettingsDescription
+    {
+        private static readonly string[] LootKeys = { "DSC_L_TOOLS_D", "DSC_L_OUTER_D", "DSC_L_INNER_D", "DSC_L_MEDS_D" };
+
+        private static System.Reflection.MethodBase TargetMethod()
+        {
+            var t = AccessTools.TypeByName("ModSettings.ModSettingsGUI");
+            return t == null ? null : AccessTools.Method(t, "UpdateDescriptionLabel");
+        }
+
+        private static bool Prepare() => TargetMethod() != null;
+
+        private static void Postfix()
+        {
+            try
+            {
+                if (!DescentSettings.AttachShown) return;
+                var label = InterfaceManager.GetPanel<Panel_OptionsMenu>()?.m_OptionDescriptionLabel;
+                if (label == null) return;
+                string t = label.text, note = null;
+                foreach (var k in LootKeys) if (Loc.TryGet(k, out var d) && d == t) note = "DSC_OLD_LOOT";
+                if (note == null && Loc.TryGet("DSC_L_FOOD_D", out var f) && f == t) note = "DSC_OLD_FOOD";
+                if (note != null && Loc.TryGet(note, out var n)) label.text = t + "\n" + n;
+            }
+            catch (System.Exception e) { DescentMod.Log.Msg("[settings] description: " + e.Message); }
         }
     }
 

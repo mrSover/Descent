@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.4
+
+- All settings are fixed in a world when it is created, except movement speed and search/plant-picking speed, which can be changed at any time. Saves from earlier versions fix their body settings on first load.
+- New one-time switch "Attach to an old world": a Misery world started without the mod gets affliction strength and body settings, sleep, Cheat Death, speeds, food calories and loot cuts in containers not opened yet. The affliction schedule, locations, plants, matches and already searched containers stay vanilla. While the switch is on, settings that do not apply are hidden. Loot and food tooltips then note that they apply only to containers not opened yet.
+- Containers the game already marks as searched are never trimmed.
+- Fix: a new world is recognised reliably again. In 0.2.3 the new-game hook failed to install, so a new world could be taken for an old save without the mod and the mod stayed off in it.
+- Player guide: new section "Old worlds".
+- Developer build: the test "Minutes" affliction time unit is removed; afflictions are always counted in days.
+
 ## 0.2.3
 
 - The mod works only in Misery worlds created with it. Misery saves started without the mod stay vanilla (before, the mod treated them as a new world: trimmed loot on the next visit, applied missed afflictions at once).

@@ -16,7 +16,7 @@ namespace Descent
     public class DescentMod : MelonMod
     {
         // Версія мода: MAJOR.MINOR.PATCH. Міняти тут (і в описі релізу).
-        public const string Version = "0.2.3";
+        public const string Version = "0.2.4";
 
         internal static DescentSettings S;
         internal static ModLog Log;
@@ -195,7 +195,46 @@ namespace Descent
             public float GraceUntil { get; set; }    // година гри, до якої недуги Страждання зняті (0 — ні)
             public int[] Days { get; set; }          // дні недуг цього сейву; null — старий сейв, беремо з налаштувань один раз
             public int FoodRev { get; set; }         // 0 — старий сейв (їжа −35/−70), 1 — їжа −20/−40/−60 з калорійністю
+            public bool Attached { get; set; }       // старий світ, підключений до мода: ванільний розклад недуг, лише ящики
+            public BodyParams Body { get; set; }     // параметри тіла цього світу; null — сейв до 0.2.4, беремо з налаштувань один раз
         }
+
+        // Параметри, що фіксуються для світу при створенні або підключенні.
+        internal class BodyParams
+        {
+            public float BB { get; set; }
+            public int Tea { get; set; }
+            public int Stim { get; set; }
+            public float Starve { get; set; }
+            public float WJ { get; set; }
+            public int SS { get; set; }
+            public int Sleep { get; set; }
+            public int Grace { get; set; }
+            public int Plants { get; set; }
+
+            internal static BodyParams FromSettings()
+            {
+                var s = DescentMod.S;
+                return new BodyParams
+                {
+                    BB = s.BrokenBodyDamage, Tea = s.BirchTeaHealUnderBB, Stim = s.StimHealUnderBB, Starve = s.StarvationMultiplier,
+                    WJ = s.RheumaticSprint, SS = s.SourStomachPenalty, Sleep = s.SleepRegenDelayHours, Grace = s.RespawnGraceDays, Plants = (int)s.Plants
+                };
+            }
+        }
+
+        // Параметри тіла поточного світу (до завантаження світу — з налаштувань).
+        internal static BodyParams B
+        {
+            get
+            {
+                if (Cur == null) return BodyParams.FromSettings();
+                if (Cur.Body == null) { Cur.Body = BodyParams.FromSettings(); Save(); DescentMod.Log.Info("[state] body settings fixed for this save"); }
+                return Cur.Body;
+            }
+        }
+
+        internal static bool Attached => Cur != null && Cur.Attached;
 
         internal static Snapshot Cur;
         internal static int Seed => Cur?.Seed ?? 0;
@@ -227,16 +266,21 @@ namespace Descent
             try { raw = Data.Load("state"); } catch (Exception e) { DescentMod.Log.Warning("ModData load failed: " + e.Message); }
             if (!string.IsNullOrEmpty(raw))
             {
+                ConsumeAttach("world already has the mod");
                 try { Cur = JsonSerializer.Deserialize<Snapshot>(raw); DescentMod.Log.Msg($"[state] loaded: seed {Cur.Seed}, processed {Cur.Processed.Count} locations"); MigrateFood(); return; }
                 catch (Exception e) { DescentMod.Log.Warning("state parse failed: " + e.Message); }
             }
-            // Даних мода немає. Це новий світ, лише якщо гра щойно створила цей слот; інакше — старий сейв без мода.
-            if (slot != NewSlot)
+            // Даних мода немає. Це новий світ, якщо гра щойно створила цей слот (або в світі ще й пів години не минуло);
+            // інакше — старий сейв без мода.
+            bool fresh = slot == NewSlot || Core.HoursPlayed() < 0.5f;
+            if (!fresh)
             {
+                if (DescentMod.S.AttachOldWorld) { Attach(slot); return; }
                 Foreign = true;
                 DescentMod.Log.Info($"[state] save {slot} was created without the mod — the mod stays off for it");
                 return;
             }
+            ConsumeAttach("new world");
             var s = DescentMod.S;
             Cur = new Snapshot
             {
@@ -250,6 +294,7 @@ namespace Descent
                 Lanterns = DescentSettings.Lanterns(s.Tools),
                 Days = Afflictions.SettingsDays(),
                 FoodRev = 1,
+                Body = BodyParams.FromSettings(),
                 Keep = new Dictionary<string, float>
                 {
                     ["tools"] = DescentSettings.Keep(s.Tools), ["outer"] = DescentSettings.Keep(s.OuterClothing),
@@ -259,6 +304,54 @@ namespace Descent
             };
             DescentMod.Log.Msg($"[state] NEW game plan: seed {Cur.Seed}, extra hammers {Cur.ExtraHammers}, hacksaws {Cur.ExtraHacksaws}, bedroll {(Cur.BedrollOn ? "on +" + Cur.ExtraBedrolls : "off")}, matches/box {Cur.MatchesPerBox}, lives {Cur.Lives}, lanterns {Cur.Lanterns}, keep {JsonSerializer.Serialize(Cur.Keep)}");
             Save();
+        }
+
+        // Підключення старого світу: правила тіла, Обман смерті, калорійність і ще не відкриті ящики.
+        // Розклад недуг, локації, рослини, сірники й ключові предмети лишаються ванільними.
+        internal static void Attach(string slot)
+        {
+            var s = DescentMod.S;
+            Cur = new Snapshot
+            {
+                Seed = new System.Random().Next(1, int.MaxValue),
+                Attached = true,
+                BedrollOn = false, Lanterns = 0,
+                MatchesPerBox = 12,   // сірники в старому світі не чіпаємо
+                Lives = s.CheatDeathLives,
+                FoodRev = 1,
+                Body = BodyParams.FromSettings(),
+                Keep = new Dictionary<string, float>
+                {
+                    ["tools"] = DescentSettings.Keep(s.Tools), ["outer"] = DescentSettings.Keep(s.OuterClothing),
+                    ["inner"] = DescentSettings.Keep(s.InnerClothing), ["meds"] = DescentSettings.Keep(s.Medicine),
+                    ["food"] = DescentSettings.FoodKeep(s.Food)
+                }
+            };
+            _loadedFor = slot; Foreign = false;
+            Save();
+            DescentMod.Log.Info($"[state] old world {slot} attached to the mod: keep {JsonSerializer.Serialize(Cur.Keep)}, lives {Cur.Lives}");
+            ConsumeAttach(null);
+        }
+
+        // Перемикач «Підключити старий світ» одноразовий: вимикаємо після першого ж завантаженого світу.
+        internal static void ConsumeAttach(string why)
+        {
+            var s = DescentMod.S;
+            if (s == null || !s.AttachOldWorld) return;
+            s.AttachOldWorld = false;
+            try { s.Save(); s.RefreshGUI(); } catch (Exception e) { DescentMod.Log.Warning("attach toggle save: " + e.Message); }
+            if (why != null) DescentMod.Log.Info($"[state] attach toggle reset: {why}");
+        }
+
+        // Перемикач увімкнули в меню паузи: діє на поточний світ.
+        internal static void CheckAttach()
+        {
+            var s = DescentMod.S;
+            if (s == null || !s.AttachOldWorld || !Core.InGame()) return;
+            string slot = SlotName();
+            if (_loadedFor != slot) return;                  // світ ще не розпізнано — вирішить Ensure
+            if (Foreign) Attach(slot);
+            else ConsumeAttach("world already has the mod");
         }
 
         internal static void Reset()
@@ -280,13 +373,14 @@ namespace Descent
     }
 
     // Гра створює ім'я слота лише для нової гри — так ми відрізняємо новий світ від старого сейву без мода.
+    // Метод нічого не повертає: нове ім'я беремо з поточного слота після нього.
     [HarmonyLib.HarmonyPatch(typeof(SaveGameSystem), nameof(SaveGameSystem.GenerateNewSaveName))]
     internal static class Patch_NewSaveName
     {
-        private static void Postfix(string __result)
+        private static void Postfix()
         {
-            State.NewSlot = __result;
-            DescentMod.Log.Msg($"[state] new game slot: {__result}");
+            try { State.NewSlot = SaveGameSystem.GetCurrentSaveName(); } catch { }
+            DescentMod.Log.Msg($"[state] new game slot: {State.NewSlot}");
         }
     }
 }

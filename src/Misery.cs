@@ -27,9 +27,8 @@ namespace Descent
             return c.Days;
         }
 
-        // Поріг у годинах гри: дні×24, або (тест) хвилини/60.
-        internal static float ThresholdHours(int day) =>
-            DescentMod.S.AfflictionTimeUnit == TimeUnit.Minutes ? day / 60f : day * 24f;
+        // Поріг у годинах гри.
+        internal static float ThresholdHours(int day) => day * 24f;
 
         internal static bool Has(MA a)
         {
@@ -58,9 +57,9 @@ namespace Descent
 
         internal static void OnRespawn()
         {
-            if (State.Cur == null) return;
+            if (State.Cur == null || State.Attached) return;   // підключений світ: недуги за ваніллю
             State.Cur.GracePending = true; State.Cur.GraceUntil = 0f; State.Save();
-            DescentMod.Log.Msg($"[misery] cheat death respawn: afflictions paused, grace {DescentMod.S.RespawnGraceDays} {DescentMod.S.AfflictionTimeUnit} starts after load");
+            DescentMod.Log.Msg($"[misery] cheat death respawn: afflictions paused, grace {State.B.Grace} days starts after load");
         }
 
         // true — ще триває перепочинок.
@@ -70,7 +69,7 @@ namespace Descent
             if (c.GracePending)
             {
                 c.GracePending = false;
-                c.GraceUntil = h + ThresholdHours(DescentMod.S.RespawnGraceDays);
+                c.GraceUntil = h + ThresholdHours(State.B.Grace);
                 if (c.GraceUntil <= 0f) c.GraceUntil = 0.0001f;
                 State.Save();
                 DescentMod.Log.Msg($"[misery] grace started at t={h:0.000}h, until t={c.GraceUntil:0.000}h");
@@ -121,7 +120,7 @@ namespace Descent
                 if (State.Cur.Applied.Contains(nm)) continue;               // вже накладали в цьому сейві
                 if (Has(Order[i])) { State.Cur.Applied.Add(nm); State.Save(); continue; }
                 if (h < ThresholdHours(days[i])) continue;
-                DescentMod.Log.Msg($"[misery] t={h:0.000}h apply {Order[i]} (threshold {days[i]} {DescentMod.S.AfflictionTimeUnit})");
+                DescentMod.Log.Msg($"[misery] t={h:0.000}h apply {Order[i]} (threshold day {days[i]})");
                 try { mm.ApplyMiseryAffliction(Order[i], false); }
                 catch (Exception e) { DescentMod.Log.Error($"ApplyMiseryAffliction {Order[i]}: {e}"); }
                 DescentMod.Log.Msg($"[misery]   -> has={Has(Order[i])}");
@@ -136,7 +135,7 @@ namespace Descent
             if (InGrace()) return State.Cur.GracePending ? "grace (pending)" : $"grace until {State.Cur.GraceUntil:0.0}h";
             var days = Days();
             for (int i = 0; i < Order.Length; i++)
-                if (!Has(Order[i])) return $"{Order[i]}@{days[i]}{(DescentMod.S.AfflictionTimeUnit == TimeUnit.Minutes ? "min" : "d")}";
+                if (!Has(Order[i])) return $"{Order[i]}@{days[i]}d";
             return "all";
         }
     }
@@ -148,6 +147,8 @@ namespace Descent
         private static bool Prefix(MiseryManager __instance)
         {
             if (!Core.Active()) return true;
+            // Підключений старий світ: розклад недуг лишається ванільним (сила недуг — наша, через Tunables).
+            if (Core.InGame() && Loot.Ready() && State.Attached) return true;
             if (!_logged)
             {
                 _logged = true;
@@ -175,6 +176,7 @@ namespace Descent
         {
             if (UnityEngine.Time.unscaledTime < _next) return;
             _next = UnityEngine.Time.unscaledTime + 5f;
+            State.CheckAttach();
             Apply(null);
         }
 
@@ -196,7 +198,7 @@ namespace Descent
                 if (_vanRegen < 0) _vanRegen = c.m_HPIncreasePerDayWhileHealthy;
                 // Штраф = відсоток від максимального запасу ситості (2500 ккал). Ваніль: 1000 ккал = 40%.
                 float maxRes = GameManager.GetHungerComponent().m_MaxReserveCalories;
-                float ssv = on ? maxRes * s.SourStomachPenalty / 100f : _vanSS;
+                float ssv = on ? maxRes * State.B.SS / 100f : _vanSS;
                 // Під «Розбитим тілом» — жодної регенерації без сну.
                 bool bbOn = on && bb.HasAffliction;
                 float regen = bbOn ? 0f : _vanRegen;
@@ -209,9 +211,10 @@ namespace Descent
                     DescentMod.Log.Msg($"[tune] stomach SS={ss.HasAffliction} reduction {_vanSS}->{ssv} kcal (property {ss.HungerMaxCalorieReduction:0}, max reserve {hu.m_MaxReserveCalories}, modifier {hu.GetMaxReserveCaloriesModifier():0.###}, adjusted max now {hu.GetAdjustedMaxReserveCalories():0}, current {hu.m_CurrentReserveCalories:0}) | awake regen {_vanRegen}->{regen}/day (BB {bbOn})");
                 }
 
-                float starve = on ? _vanStarve * s.StarvationMultiplier : _vanStarve;
-                float bbm = on ? s.BrokenBodyDamage : _vanBB;
-                float wjm = on ? s.RheumaticSprint : _vanWJ;
+                var b = State.B;
+                float starve = on ? _vanStarve * b.Starve : _vanStarve;
+                float bbm = on ? b.BB : _vanBB;
+                float wjm = on ? b.WJ : _vanWJ;
                 bool changed = c.m_HPDecreasePerDayFromStarving != starve || bb.m_DamageMultiplier != bbm || wj.m_SprintSpeedMultiplier != wjm;
                 c.m_HPDecreasePerDayFromStarving = starve;
                 bb.m_DamageMultiplier = bbm;

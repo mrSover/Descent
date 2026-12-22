@@ -10,7 +10,6 @@ namespace Descent
     // Інструменти й посуд не можна прибрати повністю.
     public enum ToolsLevel { Vanilla, Minus35, Minus70 }
     public enum PlantLevel { Low, Medium, High }
-    public enum TimeUnit { Days, Minutes }
     public enum SearchSpeed { Vanilla, Accelerated, Fast }
     public enum StartLootLevel { Vanilla, NoUnderwear, Minimal, Nothing }
 
@@ -21,6 +20,10 @@ namespace Descent
         [Name("DSC_ENABLED", Localize = true)]
         [Description("DSC_ENABLED_D")]
         public bool Enabled = true;
+
+        [Name("DSC_ATTACH", Localize = true)]
+        [Description("DSC_ATTACH_D")]
+        public bool AttachOldWorld = false;
 
         [Name("DSC_PRESET", Localize = true)]
         [Description("DSC_PRESET_D")]
@@ -53,7 +56,7 @@ namespace Descent
         [Choice("DSC_LV_VAN", "DSC_LV_35", "DSC_LV_70", "DSC_LV_NONE", Localize = true)] public LootLevel InnerClothing = LootLevel.Minus35;
         [Name("DSC_L_MEDS", Localize = true)] [Description("DSC_L_MEDS_D")]
         [Choice("DSC_LV_VAN", "DSC_LV_35", "DSC_LV_70", "DSC_LV_NONE", Localize = true)] public LootLevel Medicine = LootLevel.Minus35;
-        [Name("DSC_L_FOOD", Localize = true)]
+        [Name("DSC_L_FOOD", Localize = true)] [Description("DSC_L_FOOD_D")]
         [Choice("DSC_LV_VAN", "DSC_LV_20", "DSC_LV_40", "DSC_LV_60", "DSC_LV_NONE", Localize = true)] public FoodLevel Food = FoodLevel.Minus35;
         [Name("GAMEPLAY_CustomModePlantSpawnFreq", Localize = true)] [Description("GAMEPLAY_CustomModeTooltipPlantSpawnFreq")]
         [Choice("GAMEPLAY_Low", "GAMEPLAY_Medium", "GAMEPLAY_High", Localize = true)] public PlantLevel Plants = PlantLevel.High;
@@ -88,13 +91,8 @@ namespace Descent
         [Choice("DSC_SR_VAN", "DSC_SR_ACC", "DSC_SR_FAST", Localize = true)]
         public SearchSpeed ContainerSearch = SearchSpeed.Accelerated;
 
-#if BETA
-        internal TimeUnit AfflictionTimeUnit = TimeUnit.Days;   // бета: завжди дні, налаштування сховане
-#else
-        [Section("DSC_SEC_DEBUG", Localize = true)]
-        [Name("DSC_TIMEUNIT", Localize = true)] [Description("DSC_TIMEUNIT_D")]
-        [Choice("DSC_TU_DAYS", "DSC_TU_MIN", Localize = true)] public TimeUnit AfflictionTimeUnit = TimeUnit.Days;
-#endif
+        // Стан перемикача «Підключити до старого світу» в меню (для підказок луту).
+        internal static bool AttachShown;
 
         private bool _applying;
 
@@ -107,12 +105,23 @@ namespace Descent
 
         // Кількість спальників — лише коли спальники увімкнені; перепочинок — лише коли є життя для обману смерті.
         // Під час зміни поля значення передаємо явно: гра може ще не записати його в поле.
-        private void UpdateVisibility(bool? bedroll = null, int? lives = null)
+        // Поки ввімкнено «Підключити старий світ», ховаємо те, що до старого світу не застосовується.
+        private static readonly string[] NotForOldWorld =
+        {
+            nameof(DayWeakConstitution), nameof(DaySourStomach), nameof(DayPoorCirculation), nameof(DayWeakJoints),
+            nameof(DayUnsettledSleep), nameof(DayBrokenBody), nameof(HammerCount), nameof(HacksawCount), nameof(BedrollEnabled),
+            nameof(Plants), nameof(StartLoot), nameof(MatchesPerBox), nameof(RandomStart)
+        };
+
+        private void UpdateVisibility(bool? bedroll = null, int? lives = null, bool? attach = null)
         {
             try
             {
-                SetFieldVisible(nameof(BedrollCount), bedroll ?? BedrollEnabled);
-                SetFieldVisible(nameof(RespawnGraceDays), (lives ?? CheatDeathLives) > 0);
+                bool old = attach ?? AttachOldWorld;
+                AttachShown = old;
+                foreach (var f in NotForOldWorld) SetFieldVisible(f, !old);
+                SetFieldVisible(nameof(BedrollCount), !old && (bedroll ?? BedrollEnabled));
+                SetFieldVisible(nameof(RespawnGraceDays), !old && (lives ?? CheatDeathLives) > 0);
             }
             catch (System.Exception e) { MelonLoader.MelonLogger.Warning("[settings] visibility: " + e.Message); }
         }
@@ -129,6 +138,7 @@ namespace Descent
         {
             if (field.Name == nameof(BedrollEnabled)) UpdateVisibility(bedroll: (bool)newValue);
             if (field.Name == nameof(CheatDeathLives)) UpdateVisibility(lives: (int)newValue);
+            if (field.Name == nameof(AttachOldWorld)) { UpdateVisibility(attach: (bool)newValue); return; }
             if (_applying || Equals(oldValue, newValue)) return;
             // Перепочинок іде за кількістю життів, а не за пресетом: інакше «Свій» з іншими життями давав би чужий перепочинок.
             if (field.Name == nameof(CheatDeathLives))

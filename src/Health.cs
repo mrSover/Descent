@@ -25,7 +25,7 @@ namespace Descent
             if (now && !Sleeping)
             {
                 SleepStartH = Core.HoursPlayed(); SleepHours.Clear();
-                DescentMod.Log.Msg($"[sleep] start at t={SleepStartH:0.00}h, HP {GameManager.GetConditionComponent().m_CurrentHP:0.00}, delay {DescentMod.S.SleepRegenDelayHours}h, HM={Afflictions.Has(Il2CppTLD.Gameplay.MiseryManager.MiseryAffliction.UnsettledSleep)}, BB={Afflictions.Has(Il2CppTLD.Gameplay.MiseryManager.MiseryAffliction.BrokenBody)}");
+                DescentMod.Log.Msg($"[sleep] start at t={SleepStartH:0.00}h, HP {GameManager.GetConditionComponent().m_CurrentHP:0.00}, delay {State.B.Sleep}h, HM={Afflictions.Has(Il2CppTLD.Gameplay.MiseryManager.MiseryAffliction.UnsettledSleep)}, BB={Afflictions.Has(Il2CppTLD.Gameplay.MiseryManager.MiseryAffliction.BrokenBody)}");
             }
             if (!now && Sleeping)
             {
@@ -71,8 +71,8 @@ namespace Descent
                 float add = cause switch
                 {
                     DamageSource.Sleeping => hp,                        // сон: як без BB (Одержимий розум уже ріже)
-                    DamageSource.EmergencyStim => s.StimHealUnderBB,    // стимулятор
-                    DamageSource.FirstAid => s.BirchTeaHealUnderBB,     // припущення: чай з берези йде як FirstAid
+                    DamageSource.EmergencyStim => State.B.Stim,    // стимулятор
+                    DamageSource.FirstAid => State.B.Tea,     // припущення: чай з берези йде як FirstAid
                     _ => 0f
                 };
                 if (add > 0f)
@@ -96,7 +96,7 @@ namespace Descent
             if (Health.Depth++ == 0) Health.HpBefore = __instance.m_CurrentHP;
             // Затримка: перші N годин сну — без відновлення.
             if (cause == DamageSource.Sleeping && hp > 0f && Health.Sleeping && Core.Active() &&
-                Health.SleptHours() < DescentMod.S.SleepRegenDelayHours) hp = 0f;
+                Health.SleptHours() < State.B.Sleep) hp = 0f;
         }
         private static void Postfix(Condition __instance, float hp, DamageSource cause)
         {
@@ -112,7 +112,7 @@ namespace Descent
             if (Health.Depth++ == 0) Health.HpBefore = __instance.m_CurrentHP;
             // Затримка: перші N годин сну — без відновлення.
             if (cause == DamageSource.Sleeping && hp > 0f && Health.Sleeping && Core.Active() &&
-                Health.SleptHours() < DescentMod.S.SleepRegenDelayHours) hp = 0f;
+                Health.SleptHours() < State.B.Sleep) hp = 0f;
         }
         private static void Postfix(Condition __instance, float hp, DamageSource cause)
         {

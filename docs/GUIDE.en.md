@@ -85,11 +85,20 @@ The same setting speeds up picking plants (mushrooms, rose hips, cattails…): v
 
 ## What applies when
 
-- **Only when a new game is created**: loot levels, key items, lanterns, matches, start gear, start region, number of lives, affliction days. Changing these mid-game does not affect a world that already exists.
-- **Immediately, even in a running game**: body settings, movement, container search, sleep delay, respite length.
+- **Fixed in a world when it is created**: everything except the two settings below. Changing them later affects only the next new world.
+- **Can be changed at any time, even in a running game**: movement speed bonus, container search and plant picking speed.
 
 ## Compatibility
 
 Do not use together with **MiseryModePlus** — both change Misery.
 
-The mod works only in Misery worlds **created with it**. Misery saves started without the mod stay vanilla.
+The mod works only in Misery worlds **created with it**. Misery saves started without the mod stay vanilla — unless you attach them (see below).
+
+## Old worlds
+
+A Misery world started without the mod can be attached to it once:
+
+1. **Options → Mod Settings → Descent**: choose the settings and turn on **Attach to an old world**.
+2. Load the old world (or, if you are already in it, just close the menu). The switch turns itself off after the next loaded world; a new world or a world that already has the mod is not affected.
+
+The attached world gets: affliction strength and body settings, sleep, Cheat Death, movement and search speed, food calories (including food you carry) and loot cuts in containers you have not opened yet. Hammers, hacksaws and bedrolls are removed from such containers. The affliction schedule, locations, plants, matches and containers you already searched stay as they were.

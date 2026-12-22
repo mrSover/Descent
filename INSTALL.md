@@ -2,7 +2,7 @@
 
 How the mod plays (all mechanics): [English](docs/GUIDE.en.md) · [Українською](docs/GUIDE.uk.md) · [По-русски](docs/GUIDE.ru.md)
 
-Mod version: **0.2.3**
+Mod version: **0.2.4**
 
 A mod for The Long Dark **2.61**. It works only in the **Misery** experience mode; other modes are not changed.
 
